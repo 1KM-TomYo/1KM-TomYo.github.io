@@ -81,7 +81,7 @@ ${v.isIntro ? html`
 <div style="padding: 32px 24px 16px; display: flex; flex-direction: column; gap: 22px">
 <div class="cy-after" style="animation-delay: 4.1s; display: flex; flex-direction: column; gap: 14px">
 <h1 style="margin: 0; text-align: center; font-family: 'Public Sans', sans-serif; font-style: italic; font-weight: 500; letter-spacing: 0; font-size: 19px; line-height: 1.25; color: #FFFFFF">A better city, one KM at a time.</h1>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #C9D4EA">1KM is a student-led urban research project at TomYo School. We choose real problems within a 1 km radius of our school and investigate their root causes through observation, interviews, surveys, mapping and data analysis. We then develop practical solutions and present evidence-based recommendations to professionals, local officials and the community.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #C9D4EA">1KM is a student-led urban research project at TomYo School. We choose real problems within a 1 km radius of our school and investigate their root causes through observation, interviews, surveys, mapping and data analysis. We then develop practical solutions and present evidence-based recommendations to professionals, local officials and the community. Members are selected based on their answers to the sign-up form.</p>
 </div>
 <div class="cy-after" style="animation-delay: 4.35s; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #0FEEFF">TOPICS</span>
@@ -417,7 +417,7 @@ ${(v.navItems || []).map((n, $index) => html`
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
 <div class="cy-after" style="animation-delay: 4.3s; display: flex; flex-direction: column; gap: 12px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 1.4px; color: #0FEEFF">ABOUT 1KM</span>
-<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C9D4EA">1KM is a student-led urban research project at TomYo School. We choose real problems within a 1 km radius of our school and investigate their root causes through observation, interviews, surveys, mapping and data analysis. We then develop practical solutions and present evidence-based recommendations to professionals, local officials and the community.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C9D4EA">1KM is a student-led urban research project at TomYo School. We choose real problems within a 1 km radius of our school and investigate their root causes through observation, interviews, surveys, mapping and data analysis. We then develop practical solutions and present evidence-based recommendations to professionals, local officials and the community. Members are selected based on their answers to the sign-up form.</p>
 </div>
 <div class="cy-after" style="animation-delay: 4.35s; display: flex; flex-direction: column; gap: 10px; align-self: stretch">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #0FEEFF">TOPICS</span>
