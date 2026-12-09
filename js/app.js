@@ -290,6 +290,10 @@ ${(v.hours || []).map((h, $index) => html`
 <label for="f-why" style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #0FEEFF">WHY DO YOU WANT TO JOIN 1KM?</label>
 <textarea id="f-why" rows="4" placeholder="The problems you care about and what you’d like to do, in a few lines" style="border: 1.5px solid #13647F; border-radius: 10px; padding: 12px 14px; font: 16px/1.45 'Public Sans', sans-serif; background: #010F32; color: #FFFFFF; resize: vertical; box-sizing: border-box; min-height: 120px"></textarea>
 </div>
+<div role="note" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid #13647F; border-left: 3px solid #0FEEFF; border-radius: 10px; background: rgba(15, 238, 255, 0.06); font-size: 13px; line-height: 1.45; color: #DCE6F7">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0FEEFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+<span><b style="color: #0FEEFF; font-weight: 700">Reminder:</b> Members are selected based on their answers to the sign-up form.</span>
+</div>
 ${v.hasError ? html`
 <p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #3A1420; border: 1px solid #E5677A; color: #FFD7DD; font-size: 14px; line-height: 1.45">${v.formError}</p>
 ` : null}
@@ -643,6 +647,10 @@ ${(v.hours || []).map((h, $index) => html`
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="f-why" style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #0FEEFF">WHY DO YOU WANT TO JOIN 1KM?</label>
 <textarea id="f-why" rows="4" placeholder="The problems you care about and what you’d like to do, in a few lines" style="border: 1.5px solid #13647F; border-radius: 10px; padding: 12px 14px; font: 16px/1.45 'Public Sans', sans-serif; background: #010F32; color: #FFFFFF; resize: vertical; box-sizing: border-box; min-height: 120px"></textarea>
+</div>
+<div role="note" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid #13647F; border-left: 3px solid #0FEEFF; border-radius: 10px; background: rgba(15, 238, 255, 0.06); font-size: 13px; line-height: 1.45; color: #DCE6F7">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0FEEFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+<span><b style="color: #0FEEFF; font-weight: 700">Reminder:</b> Members are selected based on their answers to the sign-up form.</span>
 </div>
 ${v.hasError ? html`
 <p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #3A1420; border: 1px solid #E5677A; color: #FFD7DD; font-size: 14px; line-height: 1.45">${v.formError}</p>
