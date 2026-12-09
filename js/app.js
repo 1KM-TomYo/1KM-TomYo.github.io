@@ -210,7 +210,7 @@ ${v.isForm ? html`
 <div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #0FEEFF">JOIN 1KM · 2026 – 2027</span>
 <h1 style="margin: 0; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15">Member sign-up</h1>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #C9D4EA">Tell us about yourself and pick the team that fits you.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #C9D4EA">Tell us about yourself and pick the team that fits you. Members are selected based on their answers to the sign-up form.</p>
 </div>
 <main style="padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 22px">
 <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label for="f-company">Company</label><input id="f-company" type="text" tabindex="-1" autocomplete="off" /></div>
@@ -289,10 +289,6 @@ ${(v.hours || []).map((h, $index) => html`
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="f-why" style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #0FEEFF">WHY DO YOU WANT TO JOIN 1KM?</label>
 <textarea id="f-why" rows="4" placeholder="The problems you care about and what you’d like to do, in a few lines" style="border: 1.5px solid #13647F; border-radius: 10px; padding: 12px 14px; font: 16px/1.45 'Public Sans', sans-serif; background: #010F32; color: #FFFFFF; resize: vertical; box-sizing: border-box; min-height: 120px"></textarea>
-</div>
-<div role="note" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid #13647F; border-left: 3px solid #0FEEFF; border-radius: 10px; background: rgba(15, 238, 255, 0.06); font-size: 13px; line-height: 1.45; color: #DCE6F7">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0FEEFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
-<span><b style="color: #0FEEFF; font-weight: 700">Reminder:</b> Members are selected based on their answers to the sign-up form.</span>
 </div>
 ${v.hasError ? html`
 <p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #3A1420; border: 1px solid #E5677A; color: #FFD7DD; font-size: 14px; line-height: 1.45">${v.formError}</p>
@@ -562,7 +558,7 @@ ${(v.navItems || []).map((n, $index) => html`
 <div style="flex: 1 1 320px; min-width: 0; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 18px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 1.4px; color: #0FEEFF">JOIN 1KM · 2026 – 2027</span>
 <h1 style="margin: 0; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.06">Member sign-up</h1>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9D4EA">Tell us about yourself and pick the team that fits you. Open a team to see its fields and what you’d work on.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9D4EA">Tell us about yourself and pick the team that fits you. Open a team to see its fields and what you’d work on. Members are selected based on their answers to the sign-up form.</p>
 <div style="margin-top: 8px; border-top: 1px solid #11C3D8; display: flex; flex-direction: column">
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #13647F; font-size: 14px"><span style="color: #A9B8D6">Teams</span><span style="font-weight: 600">6 teams, 1 shared goal</span></div>
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #13647F; font-size: 14px"><span style="color: #A9B8D6">Runs</span><span style="font-weight: 600">Dec 2026 – Aug 2027</span></div>
@@ -647,10 +643,6 @@ ${(v.hours || []).map((h, $index) => html`
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="f-why" style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #0FEEFF">WHY DO YOU WANT TO JOIN 1KM?</label>
 <textarea id="f-why" rows="4" placeholder="The problems you care about and what you’d like to do, in a few lines" style="border: 1.5px solid #13647F; border-radius: 10px; padding: 12px 14px; font: 16px/1.45 'Public Sans', sans-serif; background: #010F32; color: #FFFFFF; resize: vertical; box-sizing: border-box; min-height: 120px"></textarea>
-</div>
-<div role="note" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid #13647F; border-left: 3px solid #0FEEFF; border-radius: 10px; background: rgba(15, 238, 255, 0.06); font-size: 13px; line-height: 1.45; color: #DCE6F7">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0FEEFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
-<span><b style="color: #0FEEFF; font-weight: 700">Reminder:</b> Members are selected based on their answers to the sign-up form.</span>
 </div>
 ${v.hasError ? html`
 <p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #3A1420; border: 1px solid #E5677A; color: #FFD7DD; font-size: 14px; line-height: 1.45">${v.formError}</p>
