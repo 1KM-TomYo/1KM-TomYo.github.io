@@ -210,7 +210,7 @@ ${v.isForm ? html`
 <div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #0FEEFF">JOIN 1KM · 2026 – 2027</span>
 <h1 style="margin: 0; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15">Member sign-up</h1>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #C9D4EA">Tell us about yourself and pick the team that fits you. Members are selected based on their answers to the sign-up form.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #C9D4EA">Tell us about yourself and pick the team that fits you. <span style="color: #0FEEFF; font-weight: 600">Members are selected based on their answers to the sign-up form.</span></p>
 </div>
 <main style="padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 22px">
 <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label for="f-company">Company</label><input id="f-company" type="text" tabindex="-1" autocomplete="off" /></div>
@@ -558,7 +558,7 @@ ${(v.navItems || []).map((n, $index) => html`
 <div style="flex: 1 1 320px; min-width: 0; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 18px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 1.4px; color: #0FEEFF">JOIN 1KM · 2026 – 2027</span>
 <h1 style="margin: 0; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.06">Member sign-up</h1>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9D4EA">Tell us about yourself and pick the team that fits you. Open a team to see its fields and what you’d work on. Members are selected based on their answers to the sign-up form.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9D4EA">Tell us about yourself and pick the team that fits you. Open a team to see its fields and what you’d work on. <span style="color: #0FEEFF; font-weight: 600">Members are selected based on their answers to the sign-up form.</span></p>
 <div style="margin-top: 8px; border-top: 1px solid #11C3D8; display: flex; flex-direction: column">
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #13647F; font-size: 14px"><span style="color: #A9B8D6">Teams</span><span style="font-weight: 600">6 teams, 1 shared goal</span></div>
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #13647F; font-size: 14px"><span style="color: #A9B8D6">Runs</span><span style="font-weight: 600">Dec 2026 – Aug 2027</span></div>
