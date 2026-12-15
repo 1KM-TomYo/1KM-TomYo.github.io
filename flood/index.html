@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Үерт тэсэх хороо</title>
+<meta name="claude:search" content="A phone-friendly flood defence puzzle game in Mongolian. Players spend a small budget placing ditches, levees, trees and retention ponds on a grid map of a ger district between a mountain and a river, then start the flood and watch the water flow to see how many gers stay dry. Three levels with team scoring. Looks like a drawn steppe map in a deep blue game frame, similar to a city-building or tower-defence puzzle.">
+<meta property="og:title" content="Үерт тэсэх хороо">
+<meta property="og:description" content="Гэр хорооллыг үерээс хамгаалах 1 KM-ын тоглоом. Шуудуу, суваг, далан, усан сан барьж, аль болох олон гэр авар.">
+<meta name="theme-color" content="#0f4470">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f4470,#0a2a45);--ink:#f6f1e7;--felt:#f6f1e7;--deep:#0d3352;--acc:#e2552d;--mut:light-dark(#c3d7e8,#9fb8cd);--ok:#3f9b63}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:480px;margin:0 auto;padding:12px 14px 28px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:46px}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+h1{font-size:28px;line-height:1.05;font-weight:900;margin:2px 0 10px}
+#hud{position:sticky;top:0;z-index:3;margin:0 -14px 10px;padding:8px 14px 9px;background:var(--bg);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px}
+#lvl{font-weight:800;font-size:14px;color:var(--mut)}
+#stat{font-weight:800;font-size:15px}
+#stat b{color:#ffb39c}
+.money{text-align:right;line-height:1}
+.money small{display:block;font-size:12.5px;font-weight:800;color:var(--mut);margin-bottom:2px}
+#left{font-size:34px;font-weight:900;display:inline-block;transition:transform .15s}
+#left.bump{transform:scale(1.18)}
+#of{font-size:16px;font-weight:800;color:var(--mut)}
+.pbar{height:10px;border-radius:9px;background:rgba(246,241,231,.18);overflow:hidden;margin-top:7px}
+#pfill{display:block;height:100%;width:100%;border-radius:9px;background:var(--ok);transition:width .2s,background .2s}
+#pspent{margin-top:5px;font-size:13px;font-weight:700;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 12px}
+#pspent b{color:var(--ink)}
+#brief{margin:0 0 8px;font-size:15px;color:var(--mut)}
+.chips{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+#elev{min-height:38px;padding:0 13px;border-radius:99px;background:rgba(246,241,231,.12);color:var(--ink);font-weight:800;font-size:14px;border:2px solid rgba(246,241,231,.3)}
+#elev[aria-pressed=true]{background:var(--felt);color:var(--deep);border-color:var(--felt)}
+#mode{font-size:13.5px;color:var(--mut);flex:1 1 180px}
+</style>
+<h1>Үерт тэсэх хороо</h1>
+<div id="hud">
+  <div class="hrow">
+    <div><div id="lvl">Шат 1/3 · Аадар бороо</div><div id="stat">Гэр 16</div></div>
+    <div class="money"><small>Үлдсэн төсөв</small><b id="left">40</b> <span id="of">/ 40</span></div>
+  </div>
+  <div class="pbar"><i id="pfill"></i></div>
+  <div id="pspent"></div>
+</div>
+<p id="brief">Уулнаас ирэх ус хөндийгөөр доош урсаж, гэрүүдийг үерт автуулна.</p>
+<div class="chips"><button id="elev" aria-pressed="false">Газрын өндөр</button><span id="mode"></span></div>
+
+<style>
+#board{background:var(--felt);border-radius:18px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#cv{display:block;margin:0 auto;border-radius:12px;touch-action:none}
+#bar{height:6px;margin:6px 4px 0;border-radius:9px;background:#d9cfbd;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--acc)}
+</style>
+<div id="board"><canvas id="cv" aria-label="Хорооны газрын зураг"></canvas><div id="bar"><i></i></div></div>
+
+<style>
+#tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.tool{background:rgba(246,241,231,.12);color:var(--ink);display:grid;justify-items:center;gap:1px;padding:6px 2px 5px;border:2px solid transparent}
+.tool canvas{width:34px;height:34px}
+.tool span{font-size:12.5px;font-weight:800;line-height:1.1}
+.tool small{font-size:12px;color:var(--mut);font-weight:700}
+.tool[aria-pressed=true]{background:var(--felt);color:var(--deep);border-color:var(--acc)}
+.tool[aria-pressed=true] small{color:var(--acc)}
+.tool.off{opacity:.42}
+.tool.off small{text-decoration:line-through}
+#info{background:var(--felt);color:#1f2a33;border-radius:16px;padding:12px 14px;margin:10px 0 12px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#info.pop{animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.97);opacity:.6}to{transform:none;opacity:1}}
+#info .ih{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+#info .ih canvas{width:40px;height:40px;flex:none;background:#e9dfcc;border-radius:10px}
+#info h3{margin:0;font-size:19px;line-height:1.1;font-weight:900;color:var(--deep)}
+#info .cost{margin-left:auto;background:var(--acc);color:#fff;font-weight:900;border-radius:99px;padding:3px 10px;font-size:14px;white-space:nowrap}
+#info p{margin:6px 0 0;font-size:14.5px;line-height:1.45}
+#info b{color:var(--deep)}
+#info .real{background:#e7eff5;border-radius:10px;padding:7px 9px;margin-top:8px}
+.act{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#go{background:var(--acc);color:#fff;font-weight:900;font-size:18px}
+#go:disabled{opacity:.5}
+#clr{background:transparent;color:var(--ink);border:2px solid rgba(246,241,231,.35);padding:0 14px;font-weight:700}
+</style>
+<div id="tools" role="toolbar" aria-label="Барих зүйлс"></div>
+<div id="info" aria-live="polite"></div>
+<div class="act"><button id="go">Үерийг эхлүүлэх</button><button id="clr">Буцаах</button></div>
+</main>
+
+<style>
+#ov{position:fixed;inset:0;background:rgba(6,22,38,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:5;overflow-y:auto}
+#ov.on{display:flex}
+.card{background:var(--felt);color:#1f2a33;border-radius:22px;padding:22px 20px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.card h2{font-size:30px;line-height:1.05;margin:0 0 8px;font-weight:900;color:var(--deep)}
+.ban{display:block;width:100%;height:128px;border-radius:14px;margin:0 0 14px;background:#cdb98f}
+.card p{margin:0 0 12px}
+.card ol{margin:0 0 14px;padding-left:20px}
+.card li{margin-bottom:4px}
+.card label{display:block;font-weight:800;margin-bottom:4px}
+.card input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:2px solid #cdbfa8;background:#fff;color:#1f2a33;margin-bottom:14px}
+.card .big{font-size:52px;font-weight:900;line-height:1;color:var(--acc);margin:4px 0 6px}
+.card .stars{font-size:34px;letter-spacing:4px;color:#d9cbb2;margin-bottom:6px}
+.card .stars b{color:#f2a51f;font-weight:400}
+.rows{display:grid;gap:4px;margin:0 0 12px}
+.rows div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e2d7c4;padding:3px 0}
+.rows div:last-child{border:0;font-weight:900}
+.lesson{background:#e7eff5;border-radius:12px;padding:10px 12px;font-size:15px}
+.why{background:#fbe6dc;border-radius:12px;padding:10px 12px;font-size:15px;margin:0 0 10px}
+.why ul{margin:4px 0 0;padding-left:18px}
+.btns{display:grid;gap:8px;margin-top:6px}
+.btns button{font-weight:900;font-size:17px}
+.b1{background:var(--acc);color:#fff}
+.b2{background:#e3d8c5;color:#1f2a33}
+.kicker{font-weight:800;color:var(--acc);margin:0 0 4px!important}
+</style>
+<div id="ov" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
+
+<style>
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:#1f2a33;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div id="toast" role="status"></div>
+
+<script>
+{
+// Core flood simulation, shared by the page and the node tuning script.
+const COLS = 8, ROWS = 12;
+// dry gullies (сайр): column for each row above the floodplain
+const GULLIES = [
+  { cols: [2, 2, 3, 3, 2, 2, 3, 3, 3], depth: 0.3, extra: 0 },
+  { cols: [6, 6, 6, 5, 5, 5, 6, 6, 6], depth: 0.3, extra: 0 },
+];
+const GERS = [[4,2],[5,2],[5,3],[6,3],[4,5],[5,6],[9,2],[9,3],[9,4],[9,5],[3,7],[7,0]];
+const TOOLS = {
+  ditch:   { cost: 2,  flow: 0.35, bed: 0.6 },
+  channel: { cost: 5,  flow: 1.2,  bed: 1.0 },
+  levee:   { cost: 6 },
+  check:   { cost: 3 },
+  tree:    { cost: 2 },
+  pond:    { cost: 10 },
+  move:    { cost: 12 },
+};
+const LEVELS = [
+  { name: 'Аадар бороо', budget: 60, rainM: 0.08, rainL: 0.004, rainTicks: 90, river: 0.5 },
+  { name: 'Туул гол халилаа', budget: 60, rainM: 0, rainL: 0, rainTicks: 0, river: 2.0 },
+  { name: '2023 оны их үер', budget: 100, rainM: 0.06, rainL: 0.003, rainTicks: 90, river: 2.0 },
+];
+const TICKS = 180, THR = 0.3, PCAP = 40, CHECK_CAP = 8;
+const FLOOD_ROW = ROWS - 3, BANK_ROW = ROWS - 2;
+
+function rnd(i) { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); }
+const isChan = b => b === 'ditch' || b === 'channel';
+
+function baseMap() {
+  const kind = [], g = [], gully = [];
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    const i = r * COLS + c;
+    let k = 'L', e, gu = false;
+    if (r <= 1) k = 'M';
+    if (r === ROWS - 1) k = 'R';
+    if (k === 'R') e = 0;
+    else if (r >= FLOOD_ROW) {
+      const low = c >= 1 && c <= COLS - 2;
+      e = r === FLOOD_ROW ? (low ? 1.6 : 3.2) : (low ? 1.0 : 2.6);
+    } else {
+      let v = Infinity;
+      for (const G of GULLIES) {
+        const gc = G.cols[r];
+        const t = 0.45 * Math.abs(c - gc) + G.extra - (c === gc ? G.depth : 0);
+        if (t < v) v = t;
+        if (c === gc) gu = true;
+      }
+      e = 12 - r + v;
+    }
+    e += (rnd(i + 1) - 0.5) * 0.12;
+    kind.push(k); g.push(e); gully.push(gu);
+  }
+  for (const [r, c] of GERS) kind[r * COLS + c] = 'G';
+  return { kind, g, gully };
+}
+
+// build: array of tool names or null per cell
+function prepare(build, level) {
+  const { kind, g: g0 } = baseMap();
+  const g = g0.slice();
+  const n = COLS * ROWS;
+  const dist = new Array(n).fill(-1);
+  const q = [];
+  for (let i = 0; i < n; i++) if (kind[i] === 'R' || build[i] === 'pond') { dist[i] = 0; q.push(i); }
+  while (q.length) {
+    const i = q.shift(), r = Math.floor(i / COLS), c = i % COLS;
+    for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      const rr = r + dr, cc = c + dc;
+      if (rr < 0 || rr >= ROWS || cc < 0 || cc >= COLS) continue;
+      const j = rr * COLS + cc;
+      if (dist[j] >= 0 || !isChan(build[j])) continue;
+      dist[j] = dist[i] + 1; q.push(j);
+    }
+  }
+  const connected = new Array(n).fill(false);
+  for (let i = 0; i < n; i++) {
+    const b = build[i];
+    if (isChan(b)) { g[i] = g0[i] - TOOLS[b].bed; if (dist[i] > 0) connected[i] = true; }
+    else if (b === 'levee') g[i] = g0[i] + 2.6;
+    else if (b === 'pond') g[i] = g0[i] - 1.4;
+    else if (b === 'check') g[i] = g0[i] + 0.7;
+  }
+  // each connected ditch or channel passes water to its neighbour one step closer to an outlet
+  const next = new Array(n).fill(-1);
+  for (let i = 0; i < n; i++) if (connected[i]) {
+    const r = Math.floor(i / COLS), c = i % COLS;
+    for (const [dr, dc] of [[1,0],[0,-1],[0,1],[-1,0]]) {
+      const rr = r + dr, cc = c + dc;
+      if (rr < 0 || rr >= ROWS || cc < 0 || cc >= COLS) continue;
+      const j = rr * COLS + cc;
+      if (dist[j] === dist[i] - 1) { next[i] = j; break; }
+    }
+  }
+  return { kind, g, connected, next, dist, build, level };
+}
+
+function riverAt(level, t) { return 0.5 + (level.river - 0.5) * Math.min(1, t / 40); }
+
+function createState(build, levelIdx) {
+  const level = LEVELS[levelIdx];
+  const p = prepare(build, level);
+  const n = COLS * ROWS;
+  const w = new Float64Array(n);
+  const rw = new Float64Array(n); // how much of each cell's water came from the river
+  for (let i = 0; i < n; i++) if (p.kind[i] === 'R') { w[i] = 0.5; rw[i] = 0.5; }
+  return { ...p, w, rw, t: 0, flooded: new Set(), store: new Float64Array(n), maxW: new Float64Array(n), maxRF: new Float64Array(n), entry: new Float64Array(n) };
+}
+
+function step(s) {
+  const n = COLS * ROWS, { kind, g, w, rw, build, level } = s;
+  const river = riverAt(level, s.t);
+  const d = new Float64Array(n), dr = new Float64Array(n);
+  if (s.t < level.rainTicks) for (let i = 0; i < n; i++) {
+    if (kind[i] === 'M') w[i] += level.rainM; else if (kind[i] !== 'R') w[i] += level.rainL;
+  }
+  const K = 0.4;
+  for (let i = 0; i < n; i++) {
+    if (w[i] <= 1e-6) continue;
+    const r = Math.floor(i / COLS), c = i % COLS;
+    const si = g[i] + w[i];
+    const outs = []; let F = 0;
+    for (const [dr2, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      const rr = r + dr2, cc = c + dc;
+      if (rr < 0 || rr >= ROWS || cc < 0 || cc >= COLS) continue;
+      const j = rr * COLS + cc;
+      // flap gate: the river never pushes into ditches, channels or ponds
+      if (kind[i] === 'R' && (isChan(build[j]) || build[j] === 'pond')) continue;
+      const diff = si - (g[j] + w[j]);
+      if (diff > 0) { const f = K * diff; outs.push([j, f]); F += f; }
+    }
+    if (!F) continue;
+    const scale = F > w[i] ? w[i] / F : 1;
+    const frac = kind[i] === 'R' ? 1 : Math.min(1, rw[i] / w[i]);
+    for (const [j, f] of outs) {
+      const a = f * scale;
+      d[j] += a; d[i] -= a; dr[j] += a * frac; dr[i] -= a * frac;
+      if (kind[i] === 'R' && kind[j] !== 'R') s.entry[j] += a;
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    const j = s.next[i];
+    if (j < 0 || w[i] + d[i] <= 0) continue;
+    if (kind[j] === 'R' && g[i] + w[i] <= river) continue; // gate shut while the river is higher
+    const m = Math.min(w[i] + d[i], TOOLS[build[i]].flow), fr = w[i] > 0 ? Math.min(1, rw[i] / w[i]) : 0;
+    d[i] -= m; dr[i] -= m * fr;
+    if (kind[j] !== 'R') { d[j] += m; dr[j] += m * fr; }
+  }
+  for (let i = 0; i < n; i++) {
+    w[i] = Math.max(0, w[i] + d[i]);
+    rw[i] = Math.max(0, Math.min(w[i], rw[i] + dr[i]));
+    if (kind[i] === 'R') { w[i] = Math.max(0, river - g[i]); rw[i] = w[i]; continue; }
+    const before = w[i], b = build[i];
+    if (b === 'tree') w[i] = Math.max(0, w[i] - 0.02);
+    if (b === 'pond' && s.store[i] < PCAP) { const a = Math.min(w[i], 0.7, PCAP - s.store[i]); w[i] -= a; s.store[i] += a; }
+    if (b === 'check' && s.store[i] < CHECK_CAP) { const a = Math.min(w[i], 0.05, CHECK_CAP - s.store[i]); w[i] -= a; s.store[i] += a; }
+    w[i] = Math.max(0, w[i] - 0.002);
+    if (before > 0) rw[i] *= w[i] / before;
+    if (w[i] > s.maxW[i]) { s.maxW[i] = w[i]; s.maxRF[i] = w[i] > 0 ? rw[i] / w[i] : 0; }
+    if (kind[i] === 'G' && b !== 'move' && w[i] > THR) s.flooded.add(i);
+  }
+  s.t++;
+}
+
+function run(build, levelIdx) {
+  const s = createState(build, levelIdx);
+  while (s.t < TICKS) step(s);
+  return s;
+}
+
+if (typeof module !== 'undefined') module.exports = { GULLIES, FLOOD_ROW, BANK_ROW, CHECK_CAP, isChan, riverAt, COLS, ROWS, GERS, TOOLS, LEVELS, TICKS, THR, PCAP, baseMap, prepare, createState, step, run };
+
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+
+
+const $ = s => document.querySelector(s);
+const N = COLS * ROWS;
+const base = baseMap();
+const TOOLDEF = [
+  { id: 'ditch', name: 'Шуудуу',
+    game: 'Шороон шуудуу. Гол эсвэл усан санд хүрч холбогдвол бага хэмжээний усыг тийш нь урсгана. Холбогдоогүй бол зөвхөн бага зэрэг ус барина. Чирж зурж болно.',
+    where: 'Сайрын уснаас гэрийн хажуугаар тойруулж гол эсвэл усан сан хүртэл зур.',
+    real: 'Айл өрх, хороо өөрсдөө ухаж болох хамгийн хямд арга. Гэхдээ хог, шавраар амархан бөглөрдөг. Улаанбаатарын ус зайлуулах суваг хогоор бөглөрдөг нь үерийн нэг шалтгаан болдог.' },
+  { id: 'channel', name: 'Үерийн суваг',
+    game: 'Бетон суваг. Шуудуунаас гурав дахин их ус урсгадаг тул сайрын их усыг бүхэлд нь даана. Гол эсвэл усан санд хүрч холбогдох ёстой.',
+    where: 'Сайрын дээд хэсгээс эхлүүлж, гэрүүдийг тойруулан гол руу хүргэ.',
+    real: 'Улаанбаатарт Дэлхийн банкны санхүүжилтээр 2028 он хүртэл 9 байршилд нийт 102.7 км үерийн далан, суваг барихаар төлөвлөжээ. Дарь-Эхийн болон Хужирбулангийн үерийн суваг үүний нэг.' },
+  { id: 'levee', name: 'Далан',
+    game: 'Голын усыг хаана. Нэг ч цоорхой үлдвэл ус тэр нүхээр орж ирнэ. Борооны усыг ч гол руу урсгахгүй дотор нь хорьдог.',
+    where: 'Голын эргийн нам газрын дагуу цоорхойгүй бар.',
+    real: 'Улаанбаатарт нийт 163 км үерийн далан бий. Цаашид 500 км орчим болгох төлөвлөгөөтэй. 2023 онд Сэлбэ голын далан эвдэрснээр үер улам хүндэрсэн.' },
+  { id: 'check', name: 'Сайрын хаалт',
+    game: 'Сайрыг хөндлөн хаасан намхан чулуун хаалт. Усыг саатуулж, 8 нэгжийг шингээнэ. Дүүрвэл ус дээгүүр нь урсана.',
+    where: 'Сайр дотор, гэрүүдээс дээш хэд хэдийг дараалуулан бар.',
+    real: 'Олон оронд хэрэглэдэг хямд арга. Ургамалтай хослуулахад урсацын оргил хэмжээг илүү бууруулдаг. Хог, шавар саатуулдаг тул тогтмол цэвэрлэх хэрэгтэй.' },
+  { id: 'tree', name: 'Мод',
+    game: 'Ус шингээж, уулнаас урсах усыг бага зэрэг сулруулна.',
+    where: 'Уулын энгэр болон сайрын эхэнд тарь.',
+    real: 'Мод, ургамал хөрсийг бэхжүүлж, борооны усыг шингээдэг. Гэхдээ ургаж том болоход олон жил шаардагдана.' },
+  { id: 'pond', name: 'Усан сан',
+    game: '40 нэгж ус хураана. Шуудуу, суваг холбож болно. Дүүрвэл ус дээгүүр нь халина.',
+    where: 'Сайрын эх, эсвэл далангийн дотор талын нам газар.',
+    real: 'Ус хуримтлуулах цөөрөм аадар борооны усыг түр хадгалж, дараа нь аажмаар гаргадаг. Хотод их газар шаарддаг нь сул тал.' },
+  { id: 'move', name: 'Нүүлгэх',
+    game: 'Аюултай газрын гэрийг өндөрлөг рүү нүүлгэнэ. Нүүлгэсэн гэр аврагдсанд тооцогдоно.',
+    where: 'Сайр дотор эсвэл голын нам эрэгт байгаа гэр дээр дар.',
+    real: 'Дэлхийн банкны тооцоолсноор Улаанбаатарт 31 мянган гэр үерийн дунд болон өндөр эрсдэлтэй бүсэд байдаг. Нүүх нь хамгийн найдвартай ч айл өрхөд хамгийн хэцүү, үнэтэй шийдэл.' },
+  { id: 'erase', name: 'Арилгах',
+    game: 'Барьсан зүйл дээрээ дарвал арилж, төсөв нь буцаж орно.',
+    where: 'Арилгах зүйл дээрээ дар эсвэл чир.',
+    real: '' },
+];
+for (const t of TOOLDEF) t.cost = t.id === 'erase' ? 0 : TOOLS[t.id].cost;
+const COST = Object.fromEntries(TOOLDEF.map(t => [t.id, t.cost]));
+const NAME = Object.fromEntries(TOOLDEF.map(t => [t.id, t.name]));
+const BRIEF = [
+  'Уулын энгэрт аадар бороо орж, ус хоёр сайраар доош урсана. Сайранд болон голын эрэгт байгаа гэрүүдийг хамгаал.',
+  'Туул голын түвшин аюултай 260 см-ээс давж, 311 см хүрлээ. 2023 оны 7-р сард гол яг ийм түвшинд хүрч байсан.',
+  '2023 оны 7-р сарынх шиг аадар бороо, голын үер зэрэг ирлээ. Далан голын усыг зогсооно. Харин борооны ус далангийн дотор хуримтлагдана.',
+];
+const LESSON = [
+  'Ус үргэлж хамгийн нам газраар, өөрөөр хэлбэл сайраар урсдаг. Усыг сайрын дээд хэсэгт нь барьж авбал доор байгаа бүх гэр аврагдана.',
+  'Далан цоорхойгүй байж л ажилладаг. Нэг нүд дутуу байхад ус тэр нүхээр бүхэлдээ орж ирнэ.',
+  'Бодит хотод ч далан, суваг, усан сан хамтдаа ажилладаг. Далангийн дотор талд ч ус хураах газар хэрэгтэй.',
+];
+
+let L = 0, tool = 'ditch', build = new Array(N).fill(null), info = prepare(build, LEVELS[0]);
+let phase = 'build', sim = null, acc = 0, lastT = 0, team = '', scores = [null, null, null], lastRes = null;
+const cv = $('#cv'), ctx = cv.getContext('2d');
+let C = 36, dpr = 1;
+
+const spent = () => build.reduce((a, t) => a + (t ? COST[t] : 0), 0);
+const budget = () => LEVELS[L].budget;
+function canPlace(i, t) {
+  const k = base.kind[i];
+  if (t === 'move') return k === 'G';
+  if (k === 'R' || k === 'G') return false;
+  if (k === 'M' && (t === 'levee' || t === 'pond')) return false;
+  return true;
+}
+
+let toastT = 0, toastAt = 0;
+function toast(msg) {
+  const now = Date.now(); if (now - toastAt < 900) return; toastAt = now;
+  const el = $('#toast'); el.textContent = msg; el.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1700);
+}
+
+let undo = [], floats = [], elevOn = false, shownLeft = null, lastBreach = [];
+const breachCells = () => sim ? [...sim.entry].map((v, i) => v > 0.05 ? i : -1).filter(i => i >= 0) : [];
+const MODE = {
+  build: 'Ус өндрөөс нам руу урсдаг. Сумнууд нь ус хаанаас ирэхийг заана.',
+  elev: 'Тоо нь голоос дээших газрын өндрийг метрээр харуулна. Ус өндөр тооноос бага тоо руу урсана.',
+  sim: 'Үер явагдаж байна. Шаргал ус голоос, цэнхэр ус борооноос ирж байна.',
+  done: 'Үер дууслаа. Өнгөтэй хэсэг нь усны урссан зам. Шаргал нь голын ус, цэнхэр нь борооны ус.',
+  breach: 'Улаан хүрээтэй нүдээр өмнөх удаа голын ус орж ирсэн.',
+};
+function statLine() {
+  if (phase === 'build') return `Гэр ${GERS.length}`;
+  return `Усанд автсан гэр <b>${sim.flooded.size}</b> / ${GERS.length}`;
+}
+function hud() {
+  const B = budget(), left = B - spent(), f = left / B;
+  $('#lvl').textContent = `Шат ${L + 1}/3 · ${LEVELS[L].name}`;
+  $('#stat').innerHTML = statLine();
+  const el = $('#left');
+  el.textContent = left; $('#of').textContent = `/ ${B}`;
+  if (shownLeft !== null && shownLeft !== left) { el.classList.add('bump'); setTimeout(() => el.classList.remove('bump'), 160); }
+  shownLeft = left;
+  const bar = $('#pfill');
+  bar.style.width = (f * 100) + '%';
+  bar.style.background = f > 0.5 ? 'var(--ok)' : f > 0.2 ? '#f2a51f' : 'var(--acc)';
+  const used = {};
+  for (const t of build) if (t) used[t] = (used[t] || 0) + 1;
+  const parts = TOOLDEF.filter(t => used[t.id]).map(t => `<span>${t.name} ${used[t.id]} × ${t.cost} = <b>${used[t.id] * t.cost}</b></span>`);
+  $('#pspent').innerHTML = parts.length ? parts.join('') : '<span>Одоогоор юу ч бариагүй байна</span>';
+  for (const b of document.querySelectorAll('.tool')) {
+    const c = COST[b.dataset.t];
+    b.classList.toggle('off', phase === 'build' && c > left);
+  }
+  $('#brief').textContent = BRIEF[L];
+  $('#mode').textContent = phase === 'build' ? (elevOn ? MODE.elev : lastBreach.length ? MODE.breach : MODE.build) : MODE[phase];
+  $('#go').disabled = phase === 'sim';
+  $('#go').textContent = phase === 'done' ? 'Дүнг харах' : 'Үерийг эхлүүлэх';
+  $('#clr').disabled = phase !== 'build';
+}
+function changed() { info = prepare(build, LEVELS[L]); hud(); }
+function floatText(i, text, col) {
+  floats.push({ r: Math.floor(i / COLS), c: i % COLS, text, col, t0: performance.now() });
+}
+
+/* ---------- drawing ---------- */
+const lerp = (a, b, t) => a + (b - a) * t;
+function landRGB(g) {
+  const t = Math.max(0, Math.min(1, (g - 1) / 11));
+  const lo = [112, 166, 92], hi = [224, 204, 146];
+  return lo.map((v, k) => Math.round(lerp(v, hi[k], t)));
+}
+
+/* ---------- static background: drawn once per size ---------- */
+const bg = document.createElement('canvas'), bgx = bg.getContext('2d');
+const tiny = document.createElement('canvas'); tiny.width = COLS; tiny.height = ROWS;
+const wc = document.createElement('canvas'); wc.width = COLS; wc.height = ROWS;
+const wcx = wc.getContext('2d'), wimg = wcx.createImageData(COLS, ROWS);
+function riverPath(c, s) {
+  const ry = (ROWS - 1) * s, W = COLS * s, H = ROWS * s;
+  c.beginPath(); c.moveTo(0, ry + s * 0.2);
+  for (let x = 0; x <= W; x += 6) c.lineTo(x, ry + s * 0.2 + Math.sin(x / 17) * s * 0.05);
+  c.lineTo(W, H); c.lineTo(0, H); c.closePath();
+}
+function buildBg() {
+  const s = C, W = COLS * s, H = ROWS * s, c = bgx;
+  bg.width = Math.round(W * dpr); bg.height = Math.round(H * dpr);
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // terrain: one pixel per cell, smoothed into soft slopes
+  const tx = tiny.getContext('2d'), im = tx.createImageData(COLS, ROWS);
+  for (let i = 0; i < N; i++) {
+    const k = base.kind[i];
+    const col = k === 'M' ? [140, 122, 104] : k === 'R' ? [205, 190, 145] : landRGB(base.g[i]);
+    im.data.set([col[0], col[1], col[2], 255], i * 4);
+  }
+  tx.putImageData(im, 0, 0);
+  c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+  c.drawImage(tiny, 0, 0, W, H);
+  // grass tufts and pebbles
+  for (let k = 0; k < N * 6; k++) {
+    const x = rnd(k + 900) * W, y = rnd(k + 1900) * H;
+    const kk = base.kind[Math.min(ROWS - 1, Math.floor(y / s)) * COLS + Math.min(COLS - 1, Math.floor(x / s))];
+    if (kk === 'R' || kk === 'M') continue;
+    if (k % 3) { c.strokeStyle = 'rgba(55,95,40,.32)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x - 2.5, y + 2); c.lineTo(x, y - 2.5); c.lineTo(x + 2.5, y + 2); c.stroke(); }
+    else { c.fillStyle = 'rgba(110,90,60,.22)'; c.beginPath(); c.arc(x, y, 1.5, 0, 7); c.fill(); }
+  }
+  // mountains: a pale far range, then the near range with snow
+  const tri = (px, top, bw, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(px - bw, 2.05 * s); c.lineTo(px, top); c.lineTo(px + bw, 2.05 * s); c.fill(); };
+  [[-0.2, 0.5], [1.0, 0.0], [2.2, 0.35], [3.3, -0.1], [4.4, 0.3], [5.6, 0.0], [6.7, 0.4], [7.9, 0.15]].forEach(([px, ph]) => tri(px * s, ph * s, s * 1.35, '#a8968a'));
+  for (const [px, ph] of PEAKS) {
+    const bx = px * s, top = ph * s, bw = s * 1.5;
+    tri(bx, top, bw, '#6c5e54');
+    c.fillStyle = '#8c7b6d'; c.beginPath(); c.moveTo(bx, top); c.lineTo(bx + bw, 2.05 * s); c.lineTo(bx + bw * 0.2, 2.05 * s); c.fill();
+    c.fillStyle = '#f5f1ea'; c.beginPath(); c.moveTo(bx - bw * 0.24, top + s * 0.36); c.lineTo(bx, top); c.lineTo(bx + bw * 0.24, top + s * 0.36); c.lineTo(bx + bw * 0.08, top + s * 0.27); c.lineTo(bx - bw * 0.06, top + s * 0.33); c.fill();
+  }
+  const fg = c.createLinearGradient(0, 1.7 * s, 0, 2.5 * s);
+  fg.addColorStop(0, 'rgba(80,66,52,0)'); fg.addColorStop(0.5, 'rgba(80,66,52,.22)'); fg.addColorStop(1, 'rgba(80,66,52,0)');
+  c.fillStyle = fg; c.fillRect(0, 1.7 * s, W, 0.8 * s);
+  // the dry gullies (сайр) the mountain water follows
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  GULLIES.forEach((G, gi) => {
+    const gp = G.cols.map((cc, r) => [cc * s + s / 2, r * s + s / 2]);
+    gp.unshift([G.cols[0] * s + s / 2, s * 0.6]);
+    gp.push([G.cols[G.cols.length - 1] * s + s / 2, (G.cols.length + 0.45) * s]);
+    const trace = () => {
+      c.beginPath(); c.moveTo(gp[0][0], gp[0][1]);
+      for (let k = 1; k < gp.length - 1; k++) c.quadraticCurveTo(gp[k][0], gp[k][1], (gp[k][0] + gp[k + 1][0]) / 2, (gp[k][1] + gp[k + 1][1]) / 2);
+      c.lineTo(gp[gp.length - 1][0], gp[gp.length - 1][1]);
+    };
+    const wide = gi === 0 ? 1 : 0.8;
+    trace(); c.strokeStyle = 'rgba(110,88,60,.5)'; c.lineWidth = s * 0.64 * wide; c.stroke();
+    trace(); c.strokeStyle = '#d9c69c'; c.lineWidth = s * 0.46 * wide; c.stroke();
+    trace(); c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = s * 0.12 * wide; c.stroke();
+    c.fillStyle = 'rgba(110,88,60,.45)';
+    for (let k = 0; k < 26; k++) { const p = gp[1 + (k % (gp.length - 2))]; c.beginPath(); c.arc(p[0] + (rnd(k + 400 + gi * 50) - 0.5) * s * 0.3, p[1] + (rnd(k + 500 + gi * 50) - 0.5) * s * 0.8, s * (0.025 + rnd(k + 700) * 0.025), 0, 7); c.fill(); }
+  });
+  // household yards with wooden fences (хашаа)
+  for (const [r, cc] of GERS) {
+    const x = cc * s, y = r * s, p = s * 0.05, q = s - 2 * p;
+    c.fillStyle = 'rgba(214,196,150,.55)'; c.fillRect(x + p, y + p, q, q);
+    c.strokeStyle = '#8a6a48'; c.lineWidth = Math.max(1.5, s * 0.035); c.strokeRect(x + p, y + p, q, q);
+    c.fillStyle = '#5e4630';
+    for (let k = 0; k <= 4; k++) {
+      const f = p + k * q / 4, z = Math.max(2.5, s * 0.06);
+      c.fillRect(x + f - z / 2, y + p - z / 2, z, z); c.fillRect(x + f - z / 2, y + s - p - z / 2, z, z);
+      c.fillRect(x + p - z / 2, y + f - z / 2, z, z); c.fillRect(x + s - p - z / 2, y + f - z / 2, z, z);
+    }
+  }
+  // the river, with a sandy bank
+  c.fillStyle = '#2f7fc1'; riverPath(c, s); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 2; riverPath(c, s); c.stroke();
+}
+function landCol(g) { return `rgb(${landRGB(g).join(',')})`; }
+
+function drawGer(c, x, y, s, flooded, pulse) {
+  const cx = x + s / 2, base = y + s * 0.84, wW = s * 0.72, wH = s * 0.27, top = base - wH, rH = s * 0.3;
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  c.fillStyle = 'rgba(0,0,0,.2)'; c.beginPath(); c.ellipse(cx + s * 0.04, base + s * 0.02, wW * 0.58, s * 0.07, 0, 0, 7); c.fill();
+  c.strokeStyle = '#5d4b3b'; c.lineWidth = Math.max(1.2, s * 0.03);
+  // wall
+  c.fillStyle = '#fbf7ef';
+  c.beginPath(); c.moveTo(cx - wW / 2, top); c.lineTo(cx - wW / 2, base); c.quadraticCurveTo(cx, base + s * 0.06, cx + wW / 2, base); c.lineTo(cx + wW / 2, top); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle = 'rgba(93,75,59,.25)'; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(cx - wW / 2, top + wH * 0.5); c.quadraticCurveTo(cx, top + wH * 0.5 + s * 0.04, cx + wW / 2, top + wH * 0.5); c.stroke();
+  // roof
+  c.strokeStyle = '#5d4b3b'; c.lineWidth = Math.max(1.2, s * 0.03);
+  c.fillStyle = '#efe6d5';
+  c.beginPath(); c.moveTo(cx - wW / 2 - s * 0.03, top + s * 0.02);
+  c.quadraticCurveTo(cx - wW * 0.28, top - rH * 0.75, cx - s * 0.08, top - rH);
+  c.lineTo(cx + s * 0.08, top - rH);
+  c.quadraticCurveTo(cx + wW * 0.28, top - rH * 0.75, cx + wW / 2 + s * 0.03, top + s * 0.02);
+  c.quadraticCurveTo(cx, top + s * 0.08, cx - wW / 2 - s * 0.03, top + s * 0.02); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle = '#2f6fb0'; c.lineWidth = s * 0.035;
+  c.beginPath(); c.moveTo(cx - wW * 0.4, top - s * 0.04); c.quadraticCurveTo(cx, top + s * 0.015, cx + wW * 0.4, top - s * 0.04); c.stroke();
+  c.fillStyle = '#c9b79c'; c.fillRect(cx - s * 0.08, top - rH - s * 0.03, s * 0.16, s * 0.04);
+  // door
+  c.fillStyle = '#e2552d'; c.fillRect(cx - s * 0.075, base - s * 0.19, s * 0.15, s * 0.19);
+  c.fillStyle = '#f2a51f'; c.fillRect(cx - s * 0.075, base - s * 0.19, s * 0.15, s * 0.03);
+  if (flooded) {
+    c.fillStyle = 'rgba(42,134,214,.8)';
+    c.beginPath(); c.moveTo(x + s * 0.06, base - s * 0.12);
+    for (let k = 0; k <= 8; k++) c.lineTo(x + s * 0.06 + k * s * 0.11, base - s * 0.12 + Math.sin(k * 1.6 + pulse * 3) * s * 0.02);
+    c.lineTo(x + s * 0.94, base + s * 0.08); c.lineTo(x + s * 0.06, base + s * 0.08); c.closePath(); c.fill();
+    const bx = x + s * 0.8, by = y + s * 0.2, br = s * 0.15 * (1 + 0.12 * pulse);
+    c.fillStyle = '#e2552d'; c.beginPath(); c.arc(bx, by, br, 0, 7); c.fill();
+    c.fillStyle = '#fff'; c.font = `900 ${Math.round(s * 0.22)}px Nunito, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('!', bx, by + 1); c.textAlign = 'start'; c.textBaseline = 'alphabetic';
+  }
+}
+function drawTree(c, x, y, s) {
+  const cx = x + s / 2, cy = y + s / 2;
+  c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(cx + 2, cy + s * 0.22, s * 0.26, s * 0.1, 0, 0, 7); c.fill();
+  c.fillStyle = '#6b4a2f'; c.fillRect(cx - s * 0.04, cy, s * 0.08, s * 0.24);
+  c.fillStyle = '#2e7d4f'; c.beginPath(); c.arc(cx, cy - s * 0.04, s * 0.27, 0, 7); c.fill();
+  c.fillStyle = '#4fae72'; c.beginPath(); c.arc(cx - s * 0.07, cy - s * 0.11, s * 0.14, 0, 7); c.fill();
+}
+function drawPond(c, x, y, s, fill) {
+  const p = s * 0.1;
+  c.fillStyle = '#cfe6f7'; c.beginPath(); c.roundRect(x + p * 0.6, y + p * 0.6, s - p * 1.2, s - p * 1.2, s * 0.22); c.fill();
+  c.fillStyle = '#5aa6dc'; c.beginPath(); c.roundRect(x + p, y + p, s - p * 2, s - p * 2, s * 0.18); c.fill();
+  if (fill > 0) {
+    const h = (s - p * 2) * Math.min(1, fill);
+    c.save(); c.beginPath(); c.roundRect(x + p, y + p, s - p * 2, s - p * 2, s * 0.18); c.clip();
+    c.fillStyle = '#1b5f99'; c.fillRect(x + p, y + s - p - h, s - p * 2, h); c.restore();
+  }
+  c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = s * 0.04;
+  c.beginPath(); c.moveTo(x + s * 0.3, y + s * 0.38); c.lineTo(x + s * 0.55, y + s * 0.38); c.stroke();
+}
+function drawLeveeCell(c, x, y, s, arms) {
+  const t = s * 0.3, cx = x + s / 2, cy = y + s / 2;
+  c.fillStyle = '#7a5a3c';
+  c.fillRect(cx - t, cy - t, t * 2, t * 2);
+  if (arms.l) c.fillRect(x, cy - t, s / 2, t * 2);
+  if (arms.r) c.fillRect(cx, cy - t, s / 2, t * 2);
+  if (arms.u) c.fillRect(cx - t, y, t * 2, s / 2);
+  if (arms.d) c.fillRect(cx - t, cy, t * 2, s / 2);
+  c.fillStyle = '#b48b5f';
+  const u = t * 0.55;
+  c.fillRect(cx - u, cy - u, u * 2, u * 2);
+  if (arms.l) c.fillRect(x, cy - u, s / 2, u * 2);
+  if (arms.r) c.fillRect(cx, cy - u, s / 2, u * 2);
+  if (arms.u) c.fillRect(cx - u, y, u * 2, s / 2);
+  if (arms.d) c.fillRect(cx - u, cy, u * 2, s / 2);
+  c.fillStyle = '#d7b98d';
+  c.beginPath(); c.arc(cx - u * 0.4, cy - u * 0.3, s * 0.05, 0, 7); c.arc(cx + u * 0.5, cy + u * 0.3, s * 0.04, 0, 7); c.fill();
+}
+function drawDitchCell(c, x, y, s, arms, wet, conn, concrete) {
+  const cx = x + s / 2, cy = y + s / 2;
+  c.lineCap = concrete ? 'square' : 'round';
+  const seg = (w, col, dash) => {
+    c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash || []);
+    c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + 0.01, cy);
+    if (arms.l) { c.moveTo(cx, cy); c.lineTo(x, cy); }
+    if (arms.r) { c.moveTo(cx, cy); c.lineTo(x + s, cy); }
+    if (arms.u) { c.moveTo(cx, cy); c.lineTo(cx, y); }
+    if (arms.d) { c.moveTo(cx, cy); c.lineTo(cx, y + s); }
+    c.stroke(); c.setLineDash([]);
+  };
+  if (concrete) {
+    seg(s * 0.62, '#8f979e'); seg(s * 0.48, '#c3c9ce'); seg(s * 0.34, '#59636b');
+    if (conn) seg(s * 0.24, wet > 0.02 ? '#3d9be0' : '#8cc6ee');
+    else seg(s * 0.14, '#9aa3aa', [s * 0.1, s * 0.1]);
+    return;
+  }
+  seg(s * 0.4, '#5b4636');
+  if (conn) seg(s * 0.18, wet > 0.02 ? '#3d9be0' : '#8cc6ee');
+  else seg(s * 0.12, '#a08a6a', [s * 0.1, s * 0.1]);
+}
+function drawCheck(c, x, y, s, fill) {
+  const cy = y + s * 0.55;
+  c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(x + s * 0.08, cy + s * 0.08, s * 0.84, s * 0.1);
+  if (fill > 0) { c.fillStyle = `rgba(61,155,224,${0.25 + 0.5 * Math.min(1, fill)})`; c.fillRect(x + s * 0.1, y + s * 0.12, s * 0.8, s * 0.3); }
+  const stones = [[0.17, 0.12, '#8a8f93'], [0.38, 0.14, '#a5abb0'], [0.6, 0.13, '#93999e'], [0.81, 0.11, '#a9aeb2'], [0.28, 0.09, '#b8bdc1'], [0.5, 0.1, '#7f858a'], [0.71, 0.09, '#b0b5b9']];
+  stones.forEach(([fx, fr, col], k) => {
+    c.fillStyle = col; c.strokeStyle = '#4e5458'; c.lineWidth = Math.max(1, s * 0.02);
+    c.beginPath(); c.ellipse(x + fx * s, cy - (k > 3 ? s * 0.11 : 0), fr * s, fr * s * 0.78, 0, 0, 7); c.fill(); c.stroke();
+  });
+}
+function drawMoved(c, x, y, s) {
+  const cx = x + s / 2, base = y + s * 0.84, wW = s * 0.72, top = base - s * 0.27;
+  c.save(); c.setLineDash([s * 0.07, s * 0.06]); c.strokeStyle = 'rgba(40,30,20,.55)'; c.lineWidth = Math.max(1.2, s * 0.03);
+  c.beginPath(); c.moveTo(cx - wW / 2, base); c.lineTo(cx - wW / 2, top); c.quadraticCurveTo(cx - wW * 0.28, top - s * 0.22, cx, top - s * 0.3); c.quadraticCurveTo(cx + wW * 0.28, top - s * 0.22, cx + wW / 2, top); c.lineTo(cx + wW / 2, base); c.closePath(); c.stroke();
+  c.restore();
+  c.strokeStyle = '#2e7d4f'; c.lineWidth = Math.max(2, s * 0.06); c.lineCap = 'round'; c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(cx - s * 0.16, cy0(y, s)); c.lineTo(cx + s * 0.18, y + s * 0.2); c.moveTo(cx + s * 0.02, y + s * 0.19); c.lineTo(cx + s * 0.18, y + s * 0.2); c.lineTo(cx + s * 0.17, y + s * 0.36); c.stroke();
+  c.fillStyle = '#2e7d4f'; c.font = `900 ${Math.round(s * 0.2)}px Nunito, sans-serif`; c.textAlign = 'center';
+  c.fillText('нүүсэн', cx, y + s * 0.97); c.textAlign = 'start';
+}
+function cy0(y, s) { return y + s * 0.56; }
+function drawEraser(c, x, y, s) {
+  c.save(); c.translate(x + s / 2, y + s / 2); c.rotate(-0.6);
+  c.fillStyle = '#f08ca0'; c.fillRect(-s * 0.32, -s * 0.15, s * 0.42, s * 0.3);
+  c.fillStyle = '#ffffff'; c.fillRect(s * 0.1, -s * 0.15, s * 0.22, s * 0.3);
+  c.strokeStyle = '#1f2a33'; c.lineWidth = s * 0.05; c.strokeRect(-s * 0.32, -s * 0.15, s * 0.64, s * 0.3);
+  c.restore();
+}
+
+const PEAKS = [[0.1, 1.0], [1.3, 0.3], [2.6, 0.75], [3.8, 0.1], [5.0, 0.55], [6.2, 0.25], [7.4, 0.8], [8.4, 0.6]];
+const DROPS = Array.from({ length: 55 }, (_, k) => [rnd(k + 50), rnd(k + 150), 0.6 + rnd(k + 250) * 0.8]);
+
+function armsFor(i, test) {
+  const r = Math.floor(i / COLS), c = i % COLS;
+  return {
+    l: c > 0 && test(i - 1, 'l'), r: c < COLS - 1 && test(i + 1, 'r'),
+    u: r > 0 && test(i - COLS, 'u'), d: r < ROWS - 1 && test(i + COLS, 'd'),
+  };
+}
+
+function draw(now) {
+  const t = now / 1000, s = C;
+  const st = sim, lv = LEVELS[L];
+  const w = st ? st.w : null;
+  const pulse = 0.5 + 0.5 * Math.sin(t * 6);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, COLS * s, ROWS * s);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(bg, 0, 0, COLS * s, ROWS * s);
+  const ry = (ROWS - 1) * s;
+  // the river turns muddy as it rises
+  const mud = st ? Math.min(0.7, (riverAt(lv, st.t) - 0.5) / 1.5) : 0;
+  if (mud > 0) { ctx.fillStyle = `rgba(150,120,70,${mud})`; riverPath(ctx, s); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 2;
+  for (let k = 0; k < 2; k++) {
+    ctx.beginPath();
+    for (let x = 0; x <= COLS * s; x += 6) ctx.lineTo(x, ry + s * (0.45 + k * 0.28) + Math.sin(x / 14 + t * 2 + k * 2) * 2.5);
+    ctx.stroke();
+  }
+  // faint grid while building
+  if (phase === 'build') {
+    ctx.strokeStyle = 'rgba(40,30,20,.1)'; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+    ctx.beginPath();
+    for (let c = 1; c < COLS; c++) { ctx.moveTo(c * s, 0); ctx.lineTo(c * s, ry); }
+    for (let r = 1; r < ROWS; r++) { ctx.moveTo(0, r * s); ctx.lineTo(COLS * s, r * s); }
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  // water on land, smoothed into soft pools (after the flood: the path the water took)
+  const wv = st ? (phase === 'done' ? st.maxW : w) : null;
+  if (wv) {
+    const D = wimg.data;
+    for (let i = 0; i < N; i++) {
+      let a = 0, f = 0;
+      if (base.kind[i] !== 'R') {
+        const b = build[i];
+        let d = wv[i];
+        if (isChan(b)) d -= TOOLS[b].bed; else if (b === 'pond') d -= 1.2;
+        if (d > 0.04) {
+          f = phase === 'done' ? st.maxRF[i] : (w[i] > 0 ? Math.min(1, st.rw[i] / w[i]) : 0);
+          a = Math.min(0.9, 0.16 + (d - 0.04) * 2.2);
+        }
+      }
+      D[i * 4] = Math.round(lerp(38, 168, f)); D[i * 4 + 1] = Math.round(lerp(128, 128, f)); D[i * 4 + 2] = Math.round(lerp(214, 58, f)); D[i * 4 + 3] = Math.round(a * 255);
+    }
+    wcx.putImageData(wimg, 0, 0);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(wc, 0, 0, COLS * s, ROWS * s);
+  }
+  // builds
+  for (let i = 0; i < N; i++) {
+    const b = build[i]; if (!b) continue;
+    const r = Math.floor(i / COLS), c = i % COLS, x = c * s, y = r * s;
+    if (isChan(b)) {
+      const a = armsFor(i, (j, dir) => isChan(build[j]) || build[j] === 'pond' || (dir === 'd' && base.kind[j] === 'R'));
+      drawDitchCell(ctx, x, y, s, a, w ? w[i] : 0, info.connected[i], b === 'channel');
+    } else if (b === 'levee') {
+      drawLeveeCell(ctx, x, y, s, armsFor(i, j => build[j] === 'levee'));
+    } else if (b === 'tree') drawTree(ctx, x, y, s);
+    else if (b === 'pond') drawPond(ctx, x, y, s, st ? st.store[i] / PCAP : 0);
+    else if (b === 'check') drawCheck(ctx, x, y, s, st ? st.store[i] / CHECK_CAP : 0);
+  }
+  // where the water will come from
+  if (phase === 'build') {
+    const bob = Math.sin(t * 4) * s * 0.06;
+    const chev = (cx, cy, dir) => {
+      ctx.beginPath(); ctx.moveTo(cx - s * 0.14, cy - dir * s * 0.07); ctx.lineTo(cx, cy + dir * s * 0.07); ctx.lineTo(cx + s * 0.14, cy - dir * s * 0.07); ctx.stroke();
+    };
+    ctx.lineWidth = Math.max(2, s * 0.07); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(255,255,255,.9)';
+    if (lv.rainM > 0) for (let c = 0; c < COLS; c++) chev(c * s + s / 2, 2 * s + s * 0.16 + bob, 1);
+    if (lv.river > 1) for (let c = 0; c < COLS; c++) chev(c * s + s / 2, ry - s * 0.16 - bob, -1);
+  }
+  // gers
+  for (const [r, c] of GERS) {
+    const i = r * COLS + c;
+    if (build[i] === 'move') drawMoved(ctx, c * s, r * s, s);
+    else drawGer(ctx, c * s, r * s, s, st && st.flooded.has(i), pulse);
+  }
+  // where river water broke in, and where it broke in last time
+  const marks = st ? breachCells() : (phase === 'build' ? lastBreach.filter(i => build[i] !== 'levee') : []);
+  if (marks.length) {
+    ctx.strokeStyle = '#ff3b1f'; ctx.lineWidth = Math.max(2.5, s * 0.07); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const i of marks) {
+      const r = Math.floor(i / COLS), c = i % COLS, x = c * s, y = r * s;
+      ctx.setLineDash(st ? [] : [s * 0.12, s * 0.1]);
+      ctx.strokeRect(x + 2, y + 2, s - 4, s - 4); ctx.setLineDash([]);
+      if (st) {
+        const cx = x + s / 2, by = y + s - s * 0.12 - pulse * s * 0.08;
+        ctx.beginPath(); ctx.moveTo(cx, by); ctx.lineTo(cx, by - s * 0.42);
+        ctx.moveTo(cx - s * 0.15, by - s * 0.27); ctx.lineTo(cx, by - s * 0.42); ctx.lineTo(cx + s * 0.15, by - s * 0.27); ctx.stroke();
+      }
+    }
+    if (st) {
+      const i = marks[0], r = Math.floor(i / COLS), c = i % COLS;
+      ctx.font = `900 ${Math.round(s * 0.28)}px Nunito, sans-serif`;
+      const label = 'Ус эндээс орсон', tw = ctx.measureText(label).width + s * 0.24;
+      const lx = Math.max(2, Math.min(COLS * s - tw - 2, c * s + s / 2 - tw / 2)), ly = r * s - s * 0.46;
+      ctx.fillStyle = '#ff3b1f'; ctx.beginPath(); ctx.roundRect(lx, ly, tw, s * 0.4, s * 0.12); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillText(label, lx + s * 0.12, ly + s * 0.29);
+    }
+  }
+  // rain
+  if (st && st.t < lv.rainTicks && lv.rainM > 0) {
+    ctx.fillStyle = 'rgba(10,30,55,.14)'; ctx.fillRect(0, 0, COLS * s, ROWS * s);
+    ctx.strokeStyle = 'rgba(230,242,255,.7)'; ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    const H = ROWS * s, W = COLS * s;
+    for (const [a, b, v] of DROPS) {
+      const x = a * W, y = ((b + t * v * 1.4) % 1) * H;
+      ctx.moveTo(x, y); ctx.lineTo(x - 3, y + 11);
+    }
+    ctx.stroke();
+  }
+  // labels
+  ctx.font = `800 ${Math.round(s * 0.36)}px Nunito, sans-serif`;
+  ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 4;
+  if (!elevOn) {
+    ctx.fillText('Уул', s * 0.2, s * 0.5);
+    ctx.fillText('Сайр', (GULLIES[0].cols[2] - 1.25) * s, 2.62 * s);
+    ctx.fillText('Сайр', (GULLIES[1].cols[2] + 0.55) * s, 2.62 * s);
+  }
+  const lvNow = st ? riverAt(lv, st.t) : 0.5;
+  const cm = Math.round(180 + (lvNow - 0.5) / 1.5 * 131);
+  let rl = `Туул гол · ${cm} см`;
+  if (cm >= 260) rl += ' · аюултай';
+  ctx.fillText(rl, s * 0.2, ry + s * 0.68);
+  // full ponds
+  if (st) {
+    ctx.font = `800 ${Math.round(s * 0.24)}px Nunito, sans-serif`; ctx.textAlign = 'center';
+    for (let i = 0; i < N; i++) if (build[i] === 'pond' && st.store[i] >= PCAP - 0.01) {
+      const r = Math.floor(i / COLS), c = i % COLS;
+      ctx.fillText('дүүрсэн', c * s + s / 2, r * s + s * 0.92);
+    }
+    ctx.textAlign = 'start';
+  }
+  // elevation numbers
+  if (elevOn) {
+    ctx.font = `800 ${Math.max(10, Math.round(s * 0.27))}px Nunito, sans-serif`;
+    ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 3;
+    for (let i = 0; i < N; i++) {
+      if (base.kind[i] === 'R') continue;
+      const r = Math.floor(i / COLS), c = i % COLS;
+      ctx.fillText(info.g[i].toFixed(1), c * s + s * 0.06, r * s + s * 0.3);
+    }
+  }
+  ctx.shadowBlur = 0;
+  // money popping off the map
+  const nowMs = performance.now();
+  floats = floats.filter(f => nowMs - f.t0 < 900);
+  ctx.font = `900 ${Math.round(s * 0.42)}px Nunito, sans-serif`; ctx.textAlign = 'center';
+  for (const f of floats) {
+    const k = (nowMs - f.t0) / 900;
+    ctx.globalAlpha = 1 - k;
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.55)';
+    const x = f.c * s + s / 2, y = f.r * s + s * 0.3 - k * s * 0.8;
+    ctx.strokeText(f.text, x, y); ctx.fillStyle = f.col; ctx.fillText(f.text, x, y);
+  }
+  ctx.globalAlpha = 1; ctx.textAlign = 'start';
+}
+
+/* ---------- size ---------- */
+function size() {
+  const W = $('#board').clientWidth - 12;
+  C = Math.floor(W / COLS);
+  dpr = Math.min(3, window.devicePixelRatio || 1);
+  cv.style.width = C * COLS + 'px'; cv.style.height = C * ROWS + 'px';
+  cv.width = C * COLS * dpr; cv.height = C * ROWS * dpr;
+  buildBg();
+}
+const sizeObs = new ResizeObserver(size); sizeObs.observe($('#board'));
+
+/* ---------- tools ---------- */
+$('#tools').innerHTML = TOOLDEF.map(t => `<button class="tool" data-t="${t.id}" aria-pressed="false"><canvas width="68" height="68"></canvas><span>${t.name}</span><small>${t.cost ? t.cost : '↺'}</small></button>`).join('');
+function drawIcon(c, id, z) {
+  if (id === 'ditch') drawDitchCell(c, 0, 0, z, { l: true, r: true }, 0, true);
+  if (id === 'channel') drawDitchCell(c, 0, 0, z, { l: true, r: true }, 0, true, true);
+  if (id === 'levee') drawLeveeCell(c, 0, 0, z, { l: true, r: true });
+  if (id === 'check') drawCheck(c, 0, 0, z, 0);
+  if (id === 'tree') drawTree(c, 0, 0, z);
+  if (id === 'pond') drawPond(c, 0, 0, z, 0.4);
+  if (id === 'move') { drawGer(c, -z * 0.12, z * 0.05, z * 0.8, false, 0); c.strokeStyle = '#2e7d4f'; c.lineWidth = z * 0.08; c.lineCap = 'round'; c.beginPath(); c.moveTo(z * 0.55, z * 0.62); c.lineTo(z * 0.88, z * 0.3); c.moveTo(z * 0.68, z * 0.3); c.lineTo(z * 0.88, z * 0.3); c.lineTo(z * 0.88, z * 0.5); c.stroke(); }
+  if (id === 'erase') drawEraser(c, 0, 0, z);
+}
+for (const b of document.querySelectorAll('.tool')) {
+  const c = b.querySelector('canvas').getContext('2d'), id = b.dataset.t;
+  c.scale(2, 2);
+  drawIcon(c, id, 34);
+  b.addEventListener('click', () => pick(id));
+}
+function pick(id) {
+  tool = id;
+  for (const b of document.querySelectorAll('.tool')) b.setAttribute('aria-pressed', b.dataset.t === id);
+  const t = TOOLDEF.find(t => t.id === id), box = $('#info');
+  box.innerHTML = `<div class="ih"><canvas width="80" height="80"></canvas><h3>${t.name}</h3>${t.cost ? `<span class="cost">${t.cost} төсөв</span>` : ''}</div>
+    <p><b>Үүрэг.</b> ${t.game}</p><p><b>Хаана барих вэ.</b> ${t.where}</p>${t.real ? `<p class="real"><b>Бодит амьдралд.</b> ${t.real}</p>` : ''}`;
+  const ic = box.querySelector('canvas').getContext('2d'); ic.scale(2, 2); drawIcon(ic, id, 40);
+  box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
+  if (phase === 'build' && COST[id] > budget() - spent()) toast(`Төсөв хүрэлцэхгүй. ${NAME[id]} ${COST[id]} төсөв шаарддаг`);
+}
+
+/* ---------- painting ---------- */
+let mode = null, lastCell = -1;
+function cellAt(e) {
+  const rc = cv.getBoundingClientRect();
+  const c = Math.floor((e.clientX - rc.left) / C), r = Math.floor((e.clientY - rc.top) / C);
+  return c < 0 || c >= COLS || r < 0 || r >= ROWS ? -1 : r * COLS + c;
+}
+let snap = null, strokeChanged = false;
+function apply(i) {
+  lastCell = i;
+  if (mode === 'del') {
+    if (build[i]) { floatText(i, '+' + COST[build[i]], '#9ff0b4'); build[i] = null; strokeChanged = true; changed(); }
+    return;
+  }
+  if (build[i] === tool) return;
+  if (!canPlace(i, tool)) {
+    const k = base.kind[i];
+    toast(tool === 'move' ? 'Нүүлгэхийн тулд гэр дээр дар' : k === 'G' ? 'Гэрийн дээр барих боломжгүй. Нүүлгэх бол «Нүүлгэх»-ийг сонго' : k === 'R' ? 'Голын дотор барих боломжгүй' : 'Ууланд далан, усан сан барих боломжгүй');
+    return;
+  }
+  const refund = build[i] ? COST[build[i]] : 0, left = budget() - spent();
+  if (COST[tool] - refund > left) { toast(`Төсөв хүрэлцэхгүй. Үлдсэн ${left}, ${NAME[tool]} ${COST[tool]}`); return; }
+  build[i] = tool; strokeChanged = true;
+  floatText(i, '−' + COST[tool], '#ffd27a');
+  changed();
+}
+cv.addEventListener('pointerdown', e => {
+  if (phase !== 'build') return;
+  const i = cellAt(e); if (i < 0) return;
+  cv.setPointerCapture(e.pointerId);
+  snap = build.slice(); strokeChanged = false;
+  mode = tool === 'erase' || build[i] === tool ? 'del' : 'add';
+  apply(i);
+});
+cv.addEventListener('pointermove', e => {
+  if (!mode) return;
+  const i = cellAt(e); if (i >= 0 && i !== lastCell) apply(i);
+});
+const stop = () => {
+  if (mode && strokeChanged) {
+    undo.push(snap); if (undo.length > 60) undo.shift();
+    if (mode === 'add' && isChan(tool) && build.some((b, k) => isChan(b) && !info.connected[k]))
+      setTimeout(() => toast(`${NAME[tool]} гол эсвэл усан санд хүрэхгүй бол усаа зайлуулж чадахгүй`), 950);
+  }
+  mode = null; lastCell = -1;
+};
+cv.addEventListener('pointerup', stop); cv.addEventListener('pointercancel', stop);
+
+$('#clr').addEventListener('click', () => {
+  if (!undo.length) { toast('Буцаах зүйл алга'); return; }
+  build = undo.pop(); changed();
+});
+$('#elev').addEventListener('click', () => {
+  elevOn = !elevOn; $('#elev').setAttribute('aria-pressed', elevOn); hud();
+});
+
+/* ---------- simulation ---------- */
+$('#go').addEventListener('click', () => {
+  if (phase === 'done') { showResult(); return; }
+  sim = createState(build, L); phase = 'sim'; acc = 0; hud();
+  $('#board').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+function finish() {
+  phase = 'done';
+  const total = GERS.length, saved = total - sim.flooded.size, left = budget() - spent();
+  lastRes = { saved, total, left, score: saved * 30 + left };
+  lastBreach = breachCells();
+  hud();
+  setTimeout(showResult, 700);
+}
+
+/* ---------- overlays ---------- */
+const ov = $('#ov'), card = $('#card');
+function open(html) { card.innerHTML = html; ov.classList.add('on'); }
+function close() { ov.classList.remove('on'); }
+const esc = v => String(v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+function showIntro() {
+  open(`<canvas class="ban" id="ban"></canvas><p class="kicker">1 KM · Чиг баримжаа олгох өдөр</p>
+  <h2>Үерт тэсэх хороо</h2>
+  <p>Хан-Уулын гэр хорооллын нэг талд уул, нөгөө талд Туул гол бий. Бороо орохоор уулын ус хуурай сайраар урсаж ирдэг. Сайранд болон нам дор эрэгт барьсан гэрүүд хамгийн эрсдэлтэй. 2023 оны 7-р сарын үерийн үеэр Улаанбаатарт 20 мянга орчим хүн нүүлгэн шилжүүлэгдсэн.</p>
+  <ol><li>Багаж дээр дарахад түүний үүрэг, бодит амьдрал дээрх жишээ гарч ирнэ. Дээд талын төсвөө харж байгаад бар.</li><li>Үерийг эхлүүлээд ус хаашаа урсахыг хар.</li><li>Аврагдсан гэр бүр 30 оноо. Үлдсэн төсөв нэмэлт оноо болно.</li></ol>
+  <label for="team">Багийн нэр</label><input id="team" autocomplete="off" maxlength="30" placeholder="Жишээ нь Data баг">
+  <div class="btns"><button class="b1" id="start">Эхлэх</button></div>`);
+  const bc = $('#ban'), bw = bc.clientWidth, bh = 128, bx = bc.getContext('2d');
+  bc.width = bw * dpr; bc.height = bh * dpr; bx.scale(dpr, dpr);
+  const k = bw / (COLS * C), src = bh / k;
+  bx.drawImage(bg, 0, 0, bg.width, src * dpr, 0, 0, bw, bh);
+  for (const [r, c] of GERS) if ((r + 1) * C <= src + C) drawGer(bx, c * C * k, r * C * k, C * k, false, 0);
+  bx.strokeStyle = 'rgba(230,242,255,.75)'; bx.lineWidth = 1.2; bx.beginPath();
+  for (let q = 0; q < 40; q++) { const x = rnd(q + 3000) * bw, y = rnd(q + 3100) * bh; bx.moveTo(x, y); bx.lineTo(x - 3, y + 10); }
+  bx.stroke();
+  $('#start').addEventListener('click', () => { team = $('#team').value.trim() || 'Нэргүй баг'; close(); startLevel(0); });
+}
+function showBrief() {
+  open(`<p class="kicker">Шат ${L + 1}/3</p><h2>${LEVELS[L].name}</h2><p>${BRIEF[L]}</p><p><b>Төсөв ${budget()}</b></p>
+  <div class="btns"><button class="b1" id="ok">Барьж эхлэх</button></div>`);
+  $('#ok').addEventListener('click', close);
+}
+function diagnose() {
+  const lv = LEVELS[L], out = [], fl = [...sim.flooded];
+  const breaches = breachCells();
+  const rainFlooded = fl.some(i => sim.maxRF[i] <= 0.5);
+  const bankLevee = build.some((b, i) => b === 'levee' && Math.floor(i / COLS) === BANK_ROW);
+  const lowFlooded = fl.some(i => base.g[i] < 2);
+  if (breaches.length) out.push(`Голын ус ${breaches.length} нүдээр орж ирсэн. Улаан сумтай газрыг далангаар хаа.`);
+  if (lv.river > 1 && !breaches.length && bankLevee && rainFlooded)
+    out.push('Голын ус даланг давж ороогүй. Гэрүүдийг борооны ус усанд автуулсан. Далан борооны усыг гол руу урсгахгүй хорьдог тул далангийн дотор талд усан сан бариарай.');
+  else if (lv.river <= 1 && bankLevee && lowFlooded)
+    out.push('Энэ удаа гол үерлээгүй. Эргийн далан борооны усыг гол руу урсахыг хааж, гэрүүдийн дунд хорьсон.');
+  if (build.some((b, i) => b === 'pond' && sim.store[i] >= PCAP - 0.01)) out.push('Усан сан дүүрч, ус дээгүүр нь халисан.');
+  if (build.some((b, i) => b === 'check' && sim.store[i] >= CHECK_CAP - 0.01)) out.push('Сайрын хаалт дүүрч, ус дээгүүр нь урссан. Хэд хэдийг дараалуулбал илүү үр дүнтэй.');
+  if (build.some((b, i) => isChan(b) && !info.connected[i])) out.push('Зарим шуудуу, суваг гол эсвэл усан санд хүрээгүй тул усаа зайлуулж чадаагүй.');
+  if (!out.length && rainFlooded) out.push('Уулнаас ирсэн ус сайраар доош урсаж гэрүүдэд хүрсэн.');
+  return out;
+}
+function showResult() {
+  const { saved, total, left, score } = lastRes;
+  const st = saved === total ? 3 : saved >= total - 1 ? 2 : saved >= total / 2 ? 1 : 0;
+  const stars = '<b>★</b>'.repeat(st) + '★'.repeat(3 - st);
+  const last = L === 2;
+  open(`<p class="kicker">Шат ${L + 1}/3 · ${LEVELS[L].name}</p>
+  <h2>${saved} / ${total} гэр аврагдлаа</h2>
+  <div class="stars" aria-label="${st} од">${stars}</div>
+  <div class="rows"><div><span>Аврагдсан гэр ${saved} × 30</span><span>${saved * 30}</span></div><div><span>Үлдсэн төсөв</span><span>+${left}</span></div><div><span>Энэ шатны оноо</span><span>${score}</span></div></div>
+  ${saved < total ? `<div class="why"><b>Юу болсон бэ?</b><ul>${diagnose().map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+  <p class="lesson">${LESSON[L]}</p>
+  <div class="btns"><button class="b1" id="nx">${last ? 'Эцсийн дүнг харах' : 'Дараагийн шат'}</button><button class="b2" id="rt">Засаад дахин оролдох</button><button class="b2" id="see">Газрын зургийг харах</button></div>`);
+  $('#see').addEventListener('click', close);
+  $('#nx').addEventListener('click', () => { scores[L] = score; close(); if (last) showFinal(); else startLevel(L + 1); });
+  $('#rt').addEventListener('click', () => { close(); phase = 'build'; sim = null; hud(); });
+}
+function showFinal() {
+  const total = scores.reduce((a, b) => a + (b || 0), 0);
+  open(`<p class="kicker">Эцсийн дүн</p><h2 id="tn"></h2>
+  <div class="big">${total}</div><p>оноо. Энэ дэлгэцээ хөтлөгчид үзүүлээрэй.</p>
+  <div class="rows">${LEVELS.map((l, k) => `<div><span>Шат ${k + 1} · ${l.name}</span><span>${scores[k] ?? 0}</span></div>`).join('')}<div><span>Нийт</span><span>${total}</span></div></div>
+  <div class="btns"><button class="b2" id="again">Дахин тоглох</button></div>`);
+  $('#tn').textContent = team;
+  $('#again').addEventListener('click', () => { scores = [null, null, null]; close(); showIntro(); });
+}
+function startLevel(k) {
+  L = k; build = new Array(N).fill(null); phase = 'build'; sim = null; undo = []; shownLeft = null; lastBreach = [];
+  changed(); showBrief();
+}
+
+/* ---------- loop ---------- */
+function frame(now) {
+  const dt = Math.min(100, now - (lastT || now)); lastT = now;
+  if (phase === 'sim') {
+    acc += dt;
+    while (acc >= 33 && sim.t < TICKS) { step(sim); acc -= 33; }
+    $('#bar i').style.width = (sim.t / TICKS * 100) + '%';
+    $('#stat').innerHTML = statLine();
+    if (sim.t >= TICKS) finish();
+  } else if (phase === 'build') $('#bar i').style.width = '0%';
+  draw(now);
+  requestAnimationFrame(frame);
+}
+
+size(); pick('ditch'); changed(); showIntro();
+requestAnimationFrame(frame);
+if (document.fonts) document.fonts.ready.then(() => draw(performance.now()));
+}
+</script>
+</body>
+</html>
