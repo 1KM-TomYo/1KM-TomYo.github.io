@@ -22,7 +22,7 @@
 </div>
 <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #0FEEFF; border: 1px solid #13647F; background: #010F32; border-radius: 999px; padding: 7px 14px">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
-Only visible to you
+Only visible to admins
 </div>
 <button type="button" onClick=${v.signOut} style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #13647F; background: transparent; color: #FFFFFF; font: 600 13px 'Public Sans', sans-serif; cursor: pointer">Sign out</button>
 </div>
@@ -139,7 +139,7 @@ ${block('WHY THEY WANT TO JOIN 1KM', text(r.why))}
 <div style="display: flex; flex-direction: column; gap: 6px">
 <span style=${label}>ADMIN</span>
 <h1 style="margin: 0; font-size: 24px; line-height: 1.15; font-weight: 700">${signup ? 'Create your admin password' : 'Sign in to see sign-ups'}</h1>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #A9B8D6">Only ${KM.adminEmail} can see the answers members send.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #A9B8D6">Only 1KM admins can see the answers members send.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px"><label for="a-email" style=${label}>EMAIL</label><input id="a-email" type="email" autocomplete="username" required style=${field} /></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><label for="a-pass" style=${label}>PASSWORD</label><input id="a-pass" type="password" autocomplete=${signup ? 'new-password' : 'current-password'} minlength="8" required style=${field} /></div>
@@ -237,7 +237,7 @@ ${s.msg ? html`<p role="status" style="margin: 0; padding: 12px 14px; border-rad
       if (!s.checked) return html`<div class="km-boot">Loading…</div>`;
       if (!s.session) return viewLogin(s, this);
       const email = (s.session.user && s.session.user.email || '').toLowerCase();
-      if (email !== KM.adminEmail.toLowerCase()) {
+      if (KM.adminEmails.map((e) => e.toLowerCase()).indexOf(email) < 0) {
         return html`<div class="km-boot" style="flex-direction: column; gap: 16px; text-align: center; padding: 24px">This account (${email}) can’t see the 1KM sign-ups.<button type="button" onClick=${() => db.auth.signOut()} style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #0FEEFF; background: transparent; color: #0FEEFF; font: 600 14px 'Public Sans', sans-serif; cursor: pointer">Sign out</button></div>`;
       }
       const cur = s.openId && s.rows.find((r) => r.id === s.openId);
