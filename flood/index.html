@@ -7,45 +7,50 @@
 <meta name="claude:search" content="A phone-friendly flood defence puzzle game in Mongolian. Players spend a small budget placing ditches, levees, trees and retention ponds on a grid map of a ger district between a mountain and a river, then start the flood and watch the water flow to see how many gers stay dry. Three levels with team scoring. Looks like a drawn steppe map in a deep blue game frame, similar to a city-building or tower-defence puzzle.">
 <meta property="og:title" content="Үерт тэсэх хороо">
 <meta property="og:description" content="Гэр хорооллыг үерээс хамгаалах 1 KM-ын тоглоом. Шуудуу, суваг, далан, усан сан барьж, аль болох олон гэр авар.">
-<meta name="theme-color" content="#0f4470">
+<meta name="theme-color" content="#1E294A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#0f4470,#0a2a45);--ink:#f6f1e7;--felt:#f6f1e7;--deep:#0d3352;--acc:#e2552d;--mut:light-dark(#c3d7e8,#9fb8cd);--ok:#3f9b63}
+:root{color-scheme:light dark;--bg:light-dark(#1E294A,#161e38);--ink:#ffffff;--felt:#F3F7FC;--deep:#1E294A;--acc:#0FEEFF;--acc2:#0a7d8a;--warn:#FF5A3C;--mut:#A9B8D6;--ok:#0FEEFF}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 main{max-width:480px;margin:0 auto;padding:12px 14px 28px}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:46px}
-button:focus-visible,input:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <style>
-h1{font-size:28px;line-height:1.05;font-weight:900;margin:2px 0 10px}
+.brand{display:flex;align-items:center;gap:14px;margin:4px 0 6px}
+.brand img{width:78px;height:auto;flex:none}
+h1{font-size:25px;line-height:1.08;font-weight:800;margin:0;letter-spacing:-.01em}
+.sub{margin:3px 0 0;font-size:13px;font-weight:600;color:var(--mut)}
+.stripes{height:14px;margin:0 0 10px;background:repeating-linear-gradient(to bottom,rgba(15,238,255,.55) 0 2px,transparent 2px 5px);-webkit-mask:linear-gradient(to bottom,#000,transparent);mask:linear-gradient(to bottom,#000,transparent)}
 #hud{position:sticky;top:0;z-index:3;margin:0 -14px 10px;padding:8px 14px 9px;background:var(--bg);box-shadow:0 6px 14px rgba(0,0,0,.25)}
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px}
 #lvl{font-weight:800;font-size:14px;color:var(--mut)}
 #stat{font-weight:800;font-size:15px}
-#stat b{color:#ffb39c}
+#stat b{color:#ff8a72}
 .money{text-align:right;line-height:1}
 .money small{display:block;font-size:12.5px;font-weight:800;color:var(--mut);margin-bottom:2px}
 #left{font-size:34px;font-weight:900;display:inline-block;transition:transform .15s}
 #left.bump{transform:scale(1.18)}
 #of{font-size:16px;font-weight:800;color:var(--mut)}
 .pbar{height:10px;border-radius:9px;background:rgba(246,241,231,.18);overflow:hidden;margin-top:7px}
-#pfill{display:block;height:100%;width:100%;border-radius:9px;background:var(--ok);transition:width .2s,background .2s}
+#pfill{display:block;height:100%;width:100%;border-radius:9px;background:var(--acc);transition:width .2s,background .2s}
 #pspent{margin-top:5px;font-size:13px;font-weight:700;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 12px}
 #pspent b{color:var(--ink)}
 #brief{margin:0 0 8px;font-size:15px;color:var(--mut)}
 .chips{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
 #elev{min-height:38px;padding:0 13px;border-radius:99px;background:rgba(246,241,231,.12);color:var(--ink);font-weight:800;font-size:14px;border:2px solid rgba(246,241,231,.3)}
-#elev[aria-pressed=true]{background:var(--felt);color:var(--deep);border-color:var(--felt)}
+#elev[aria-pressed=true]{background:var(--acc);color:var(--deep);border-color:var(--acc)}
 #mode{font-size:13.5px;color:var(--mut);flex:1 1 180px}
 </style>
-<h1>Үерт тэсэх хороо</h1>
+<header class="brand"><img src="data:image/png;base64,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" alt="1 KM"><div><h1>Үерт тэсэх хороо</h1><p class="sub">Гэр хорооллын үерийн хамгаалалтын тоглоом</p></div></header>
+<div class="stripes"></div>
 <div id="hud">
   <div class="hrow">
     <div><div id="lvl">Шат 1/3 · Аадар бороо</div><div id="stat">Гэр 16</div></div>
@@ -58,73 +63,79 @@ h1{font-size:28px;line-height:1.05;font-weight:900;margin:2px 0 10px}
 <div class="chips"><button id="elev" aria-pressed="false">Газрын өндөр</button><span id="mode"></span></div>
 
 <style>
-#board{background:var(--felt);border-radius:18px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#board{background:var(--felt);border-radius:18px;padding:6px;box-shadow:0 0 0 1px rgba(15,238,255,.35),0 12px 32px rgba(0,0,0,.4)}
 #cv{display:block;margin:0 auto;border-radius:12px;touch-action:none}
-#bar{height:6px;margin:6px 4px 0;border-radius:9px;background:#d9cfbd;overflow:hidden}
-#bar i{display:block;height:100%;width:0;background:var(--acc)}
+#bar{height:6px;margin:6px 4px 0;border-radius:9px;background:#d5deec;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--deep)}
 </style>
 <div id="board"><canvas id="cv" aria-label="Хорооны газрын зураг"></canvas><div id="bar"><i></i></div></div>
 
 <style>
 #tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
-.tool{background:rgba(246,241,231,.12);color:var(--ink);display:grid;justify-items:center;gap:1px;padding:6px 2px 5px;border:2px solid transparent}
+.tool{background:rgba(255,255,255,.07);color:var(--ink);display:grid;justify-items:center;gap:1px;padding:6px 2px 5px;border:2px solid transparent}
 .tool canvas{width:34px;height:34px}
 .tool span{font-size:12.5px;font-weight:800;line-height:1.1}
 .tool small{font-size:12px;color:var(--mut);font-weight:700}
-.tool[aria-pressed=true]{background:var(--felt);color:var(--deep);border-color:var(--acc)}
+.tool[aria-pressed=true]{background:rgba(15,238,255,.16);color:#fff;border-color:var(--acc)}
 .tool[aria-pressed=true] small{color:var(--acc)}
 .tool.off{opacity:.42}
 .tool.off small{text-decoration:line-through}
-#info{background:var(--felt);color:#1f2a33;border-radius:16px;padding:12px 14px;margin:10px 0 12px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#info{background:var(--felt);color:#1E294A;border-radius:16px;padding:12px 14px;margin:10px 0 12px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #info.pop{animation:pop .25s ease-out}
 @keyframes pop{from{transform:scale(.97);opacity:.6}to{transform:none;opacity:1}}
 #info .ih{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 #info .ih canvas{width:40px;height:40px;flex:none;background:#e9dfcc;border-radius:10px}
 #info h3{margin:0;font-size:19px;line-height:1.1;font-weight:900;color:var(--deep)}
-#info .cost{margin-left:auto;background:var(--acc);color:#fff;font-weight:900;border-radius:99px;padding:3px 10px;font-size:14px;white-space:nowrap}
+#info .cost{margin-left:auto;background:var(--deep);color:var(--acc);font-weight:900;border-radius:99px;padding:3px 10px;font-size:14px;white-space:nowrap}
 #info p{margin:6px 0 0;font-size:14.5px;line-height:1.45}
 #info b{color:var(--deep)}
-#info .real{background:#e7eff5;border-radius:10px;padding:7px 9px;margin-top:8px}
+#info .real{background:#e3f7fa;border-left:4px solid var(--acc);border-radius:8px;padding:7px 10px;margin-top:8px}
 .act{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-#go{background:var(--acc);color:#fff;font-weight:900;font-size:18px}
+#go{background:var(--acc);color:var(--deep);font-weight:800;font-size:17px}
 #go:disabled{opacity:.5}
-#clr{background:transparent;color:var(--ink);border:2px solid rgba(246,241,231,.35);padding:0 14px;font-weight:700}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:22px;padding-top:12px;border-top:1px solid rgba(169,184,214,.25);font-size:13px;color:var(--mut)}
+.foot a{color:var(--acc);font-weight:700}
+#clr{background:transparent;color:var(--ink);border:2px solid rgba(169,184,214,.5);padding:0 14px;font-weight:700}
 </style>
 <div id="tools" role="toolbar" aria-label="Барих зүйлс"></div>
 <div id="info" aria-live="polite"></div>
 <div class="act"><button id="go">Үерийг эхлүүлэх</button><button id="clr">Буцаах</button></div>
+<footer class="foot"><a href="https://1km-tomyo.github.io/">1 KM нүүр хуудас</a><span>TomYo School · Хан-Уул дүүрэг</span></footer>
 </main>
 
 <style>
-#ov{position:fixed;inset:0;background:rgba(6,22,38,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:5;overflow-y:auto}
+#ov{position:fixed;inset:0;background:rgba(14,20,40,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:5;overflow-y:auto}
 #ov.on{display:flex}
-.card{background:var(--felt);color:#1f2a33;border-radius:22px;padding:22px 20px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.card h2{font-size:30px;line-height:1.05;margin:0 0 8px;font-weight:900;color:var(--deep)}
+.card{background:var(--felt);color:#1E294A;border-radius:22px;padding:22px 20px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.card h2{font-size:27px;line-height:1.1;margin:0 0 8px;font-weight:800;color:var(--deep)}
 .ban{display:block;width:100%;height:128px;border-radius:14px;margin:0 0 14px;background:#cdb98f}
 .card p{margin:0 0 12px}
 .card ol{margin:0 0 14px;padding-left:20px}
 .card li{margin-bottom:4px}
 .card label{display:block;font-weight:800;margin-bottom:4px}
-.card input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:2px solid #cdbfa8;background:#fff;color:#1f2a33;margin-bottom:14px}
-.card .big{font-size:52px;font-weight:900;line-height:1;color:var(--acc);margin:4px 0 6px}
+.card input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:2px solid #A9B8D6;background:#fff;color:#1E294A;margin-bottom:14px}
+.card .big{font-size:54px;font-weight:900;line-height:1;color:var(--deep);margin:4px 0 6px}
 .card .stars{font-size:34px;letter-spacing:4px;color:#d9cbb2;margin-bottom:6px}
 .card .stars b{color:#f2a51f;font-weight:400}
 .rows{display:grid;gap:4px;margin:0 0 12px}
-.rows div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e2d7c4;padding:3px 0}
+.rows div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #d5deec;padding:3px 0}
 .rows div:last-child{border:0;font-weight:900}
-.lesson{background:#e7eff5;border-radius:12px;padding:10px 12px;font-size:15px}
+.lesson{background:#e3f7fa;border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;font-size:15px}
 .why{background:#fbe6dc;border-radius:12px;padding:10px 12px;font-size:15px;margin:0 0 10px}
 .why ul{margin:4px 0 0;padding-left:18px}
 .btns{display:grid;gap:8px;margin-top:6px}
 .btns button{font-weight:900;font-size:17px}
-.b1{background:var(--acc);color:#fff}
-.b2{background:#e3d8c5;color:#1f2a33}
-.kicker{font-weight:800;color:var(--acc);margin:0 0 4px!important}
+.b1{background:var(--deep);color:var(--acc)}
+.b2{background:#e1e8f3;color:#1E294A}
+.kicker{font-weight:700;color:var(--acc2);margin:0 0 4px!important;font-size:14px}
+.ihead{display:flex;align-items:center;gap:12px;background:var(--deep);border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.ihead img{width:64px}
+.ihead span{color:#A9B8D6;font-size:13px;font-weight:600;line-height:1.3}
 </style>
 <div id="ov" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
 
 <style>
-#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:#1f2a33;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:#1E294A;border:1px solid var(--acc);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <div id="toast" role="status"></div>
@@ -150,7 +161,7 @@ const TOOLS = {
 };
 const LEVELS = [
   { name: 'Аадар бороо', budget: 60, rainM: 0.08, rainL: 0.004, rainTicks: 90, river: 0.5 },
-  { name: 'Туул гол халилаа', budget: 60, rainM: 0, rainL: 0, rainTicks: 0, river: 2.0 },
+  { name: 'Туул голын үер', budget: 60, rainM: 0, rainL: 0, rainTicks: 0, river: 2.0 },
   { name: '2023 оны их үер', budget: 100, rainM: 0.06, rainL: 0.003, rainTicks: 90, river: 2.0 },
 ];
 const TICKS = 180, THR = 0.3, PCAP = 40, CHECK_CAP = 8;
@@ -310,50 +321,50 @@ const N = COLS * ROWS;
 const base = baseMap();
 const TOOLDEF = [
   { id: 'ditch', name: 'Шуудуу',
-    game: 'Шороон шуудуу. Гол эсвэл усан санд хүрч холбогдвол бага хэмжээний усыг тийш нь урсгана. Холбогдоогүй бол зөвхөн бага зэрэг ус барина. Чирж зурж болно.',
-    where: 'Сайрын уснаас гэрийн хажуугаар тойруулж гол эсвэл усан сан хүртэл зур.',
-    real: 'Айл өрх, хороо өөрсдөө ухаж болох хамгийн хямд арга. Гэхдээ хог, шавраар амархан бөглөрдөг. Улаанбаатарын ус зайлуулах суваг хогоор бөглөрдөг нь үерийн нэг шалтгаан болдог.' },
+    game: 'Шороон шуудуу. Гол эсвэл усан санд холбогдсон тохиолдолд бага хэмжээний усыг тийш нь урсгана. Холбогдоогүй бол зөвхөн бага зэрэг ус тогтооно. Хуруугаараа чирж зурах боломжтой.',
+    where: 'Сайрын усыг айл өрхүүдийн хажуугаар тойруулан гол эсвэл усан сан хүртэл татна уу.',
+    real: 'Айл өрх, хороо өөрсдийн хүчээр ухах боломжтой хамгийн хямд арга. Гэвч хог, шавраар амархан бөглөрдөг. Улаанбаатар хотын ус зайлуулах суваг хог хаягдлаар бөглөрөх нь үерийн нэг шалтгаан болдог.' },
   { id: 'channel', name: 'Үерийн суваг',
-    game: 'Бетон суваг. Шуудуунаас гурав дахин их ус урсгадаг тул сайрын их усыг бүхэлд нь даана. Гол эсвэл усан санд хүрч холбогдох ёстой.',
-    where: 'Сайрын дээд хэсгээс эхлүүлж, гэрүүдийг тойруулан гол руу хүргэ.',
-    real: 'Улаанбаатарт Дэлхийн банкны санхүүжилтээр 2028 он хүртэл 9 байршилд нийт 102.7 км үерийн далан, суваг барихаар төлөвлөжээ. Дарь-Эхийн болон Хужирбулангийн үерийн суваг үүний нэг.' },
+    game: 'Бетон суваг. Шуудуунаас гурав дахин их ус дамжуулах тул сайрын их хэмжээний усыг бүрэн даана. Гол эсвэл усан санд холбогдсон байх шаардлагатай.',
+    where: 'Сайрын дээд хэсгээс эхлүүлж, айл өрхүүдийг тойруулан гол хүртэл татна уу.',
+    real: 'Дэлхийн банкны санхүүжилтээр Улаанбаатар хотын 9 байршилд нийт 102.7 км урт үерийн хамгаалалтын далан, суваг 2028 он хүртэл барихаар төлөвлөжээ. Дарь-Эхийн болон Хужирбулангийн үерийн суваг үүнд багтана.' },
   { id: 'levee', name: 'Далан',
-    game: 'Голын усыг хаана. Нэг ч цоорхой үлдвэл ус тэр нүхээр орж ирнэ. Борооны усыг ч гол руу урсгахгүй дотор нь хорьдог.',
-    where: 'Голын эргийн нам газрын дагуу цоорхойгүй бар.',
-    real: 'Улаанбаатарт нийт 163 км үерийн далан бий. Цаашид 500 км орчим болгох төлөвлөгөөтэй. 2023 онд Сэлбэ голын далан эвдэрснээр үер улам хүндэрсэн.' },
+    game: 'Голын усыг хаана. Нэг ч цоорхой үлдвэл ус тэр нүхээр нэвтэрнэ. Мөн борооны усыг гол руу урсгахгүй дотор талдаа тогтоодог.',
+    where: 'Голын эргийн нам дор хэсгийн дагуу цоорхойгүй барина уу.',
+    real: 'Улаанбаатар хотод нийт 163 км үерийн хамгаалалтын далан байдаг бөгөөд цаашид 500 км орчим болгохоор төлөвлөж байна. 2023 онд Сэлбэ голын далан эвдэрсэн нь үерийг улам хүндрүүлсэн.' },
   { id: 'check', name: 'Сайрын хаалт',
-    game: 'Сайрыг хөндлөн хаасан намхан чулуун хаалт. Усыг саатуулж, 8 нэгжийг шингээнэ. Дүүрвэл ус дээгүүр нь урсана.',
-    where: 'Сайр дотор, гэрүүдээс дээш хэд хэдийг дараалуулан бар.',
-    real: 'Олон оронд хэрэглэдэг хямд арга. Ургамалтай хослуулахад урсацын оргил хэмжээг илүү бууруулдаг. Хог, шавар саатуулдаг тул тогтмол цэвэрлэх хэрэгтэй.' },
+    game: 'Сайрыг хөндлөн хаасан намхан чулуун хаалт. Усны урсгалыг саатуулж, 8 нэгж усыг шингээнэ. Дүүрсэн тохиолдолд ус дээгүүр нь урсана.',
+    where: 'Айл өрхүүдээс дээш, сайр дотор хэд хэдийг дараалуулан барина уу.',
+    real: 'Олон оронд өргөн хэрэглэдэг хямд арга. Ургамалжуулалттай хослуулахад урсацын оргил хэмжээг илүү бууруулдаг. Хог, шавар тогтоодог тул тогтмол цэвэрлэгээ шаардлагатай.' },
   { id: 'tree', name: 'Мод',
-    game: 'Ус шингээж, уулнаас урсах усыг бага зэрэг сулруулна.',
-    where: 'Уулын энгэр болон сайрын эхэнд тарь.',
-    real: 'Мод, ургамал хөрсийг бэхжүүлж, борооны усыг шингээдэг. Гэхдээ ургаж том болоход олон жил шаардагдана.' },
+    game: 'Борооны усыг шингээж, уулнаас урсах усны хэмжээг бууруулна.',
+    where: 'Уулын энгэр болон сайрын эхэнд тарина уу.',
+    real: 'Мод, ургамал хөрсийг бэхжүүлж, борооны усыг шингээдэг. Гэвч мод ургаж томрох хүртэл олон жил шаардагдана.' },
   { id: 'pond', name: 'Усан сан',
-    game: '40 нэгж ус хураана. Шуудуу, суваг холбож болно. Дүүрвэл ус дээгүүр нь халина.',
-    where: 'Сайрын эх, эсвэл далангийн дотор талын нам газар.',
-    real: 'Ус хуримтлуулах цөөрөм аадар борооны усыг түр хадгалж, дараа нь аажмаар гаргадаг. Хотод их газар шаарддаг нь сул тал.' },
+    game: '40 нэгж ус хуримтлуулна. Шуудуу, суваг холбох боломжтой. Дүүрсэн тохиолдолд ус дээгүүр нь халина.',
+    where: 'Сайрын эх хэсэгт эсвэл далангийн дотор талын нам дор газарт барина уу.',
+    real: 'Ус хуримтлуулах цөөрөм аадар борооны усыг түр хадгалж, дараа нь аажмаар гаргадаг. Хотын нөхцөлд их хэмжээний газар шаарддаг нь сул тал юм.' },
   { id: 'move', name: 'Нүүлгэх',
-    game: 'Аюултай газрын гэрийг өндөрлөг рүү нүүлгэнэ. Нүүлгэсэн гэр аврагдсанд тооцогдоно.',
-    where: 'Сайр дотор эсвэл голын нам эрэгт байгаа гэр дээр дар.',
-    real: 'Дэлхийн банкны тооцоолсноор Улаанбаатарт 31 мянган гэр үерийн дунд болон өндөр эрсдэлтэй бүсэд байдаг. Нүүх нь хамгийн найдвартай ч айл өрхөд хамгийн хэцүү, үнэтэй шийдэл.' },
+    game: 'Эрсдэлтэй бүсэд байрлах гэрийг өндөрлөг газар руу нүүлгэнэ. Нүүлгэсэн гэр аврагдсанд тооцогдоно.',
+    where: 'Сайр дотор эсвэл голын нам дор эрэгт байрлах гэр дээр дарна уу.',
+    real: 'Дэлхийн банкны тооцоогоор Улаанбаатар хотод 31 мянган гэр үерийн дунд болон өндөр эрсдэлтэй бүсэд байрладаг. Нүүлгэн шилжүүлэх нь хамгийн найдвартай боловч айл өрхөд хамгийн хүндрэлтэй, өндөр зардалтай шийдэл юм.' },
   { id: 'erase', name: 'Арилгах',
-    game: 'Барьсан зүйл дээрээ дарвал арилж, төсөв нь буцаж орно.',
-    where: 'Арилгах зүйл дээрээ дар эсвэл чир.',
+    game: 'Барьсан байгууламж дээр дарахад арилж, зарцуулсан төсөв буцаж орно.',
+    where: 'Арилгах байгууламж дээрээ дарах эсвэл чирнэ үү.',
     real: '' },
 ];
 for (const t of TOOLDEF) t.cost = t.id === 'erase' ? 0 : TOOLS[t.id].cost;
 const COST = Object.fromEntries(TOOLDEF.map(t => [t.id, t.cost]));
 const NAME = Object.fromEntries(TOOLDEF.map(t => [t.id, t.name]));
 const BRIEF = [
-  'Уулын энгэрт аадар бороо орж, ус хоёр сайраар доош урсана. Сайранд болон голын эрэгт байгаа гэрүүдийг хамгаал.',
-  'Туул голын түвшин аюултай 260 см-ээс давж, 311 см хүрлээ. 2023 оны 7-р сард гол яг ийм түвшинд хүрч байсан.',
-  '2023 оны 7-р сарынх шиг аадар бороо, голын үер зэрэг ирлээ. Далан голын усыг зогсооно. Харин борооны ус далангийн дотор хуримтлагдана.',
+  'Уулын энгэрт аадар бороо орж, ус хоёр сайраар доош урсах гэж байна. Сайр болон голын эрэгт байрлах айл өрхүүдийг хамгаална уу.',
+  'Туул голын түвшин аюултай 260 см-ээс давж, 311 см хүрлээ. 2023 оны 7-р сард гол яг ийм түвшинд хүрч байсан. Голын эргийн нам дор газрын айл өрхүүдийг хамгаална уу.',
+  '2023 оны 7-р сарын үертэй адил аадар бороо, голын үер зэрэг ирлээ. Далан голын усыг хаадаг ч борооны ус далангийн дотор талд хуримтлагддагийг анхаарна уу.',
 ];
 const LESSON = [
-  'Ус үргэлж хамгийн нам газраар, өөрөөр хэлбэл сайраар урсдаг. Усыг сайрын дээд хэсэгт нь барьж авбал доор байгаа бүх гэр аврагдана.',
-  'Далан цоорхойгүй байж л ажилладаг. Нэг нүд дутуу байхад ус тэр нүхээр бүхэлдээ орж ирнэ.',
-  'Бодит хотод ч далан, суваг, усан сан хамтдаа ажилладаг. Далангийн дотор талд ч ус хураах газар хэрэгтэй.',
+  'Ус үргэлж хамгийн нам газраар, өөрөөр хэлбэл сайраар урсдаг. Усыг сайрын дээд хэсэгт нь саатуулж чадвал доод хэсгийн бүх айл өрх аюулгүй болно.',
+  'Далан цоорхойгүй үед л үр дүнтэй. Ганц нүд дутуу байхад ус тэр цоорхойгоор бүхэлдээ нэвтэрнэ.',
+  'Бодит хотод далан, суваг, усан сан зэрэг арга хэмжээг хослуулан хэрэгжүүлдэг. Далангийн дотор талд ч ус хуримтлуулах байгууламж зайлшгүй шаардлагатай.',
 ];
 
 let L = 0, tool = 'ditch', build = new Array(N).fill(null), info = prepare(build, LEVELS[0]);
@@ -381,11 +392,11 @@ function toast(msg) {
 let undo = [], floats = [], elevOn = false, shownLeft = null, lastBreach = [];
 const breachCells = () => sim ? [...sim.entry].map((v, i) => v > 0.05 ? i : -1).filter(i => i >= 0) : [];
 const MODE = {
-  build: 'Ус өндрөөс нам руу урсдаг. Сумнууд нь ус хаанаас ирэхийг заана.',
-  elev: 'Тоо нь голоос дээших газрын өндрийг метрээр харуулна. Ус өндөр тооноос бага тоо руу урсана.',
-  sim: 'Үер явагдаж байна. Шаргал ус голоос, цэнхэр ус борооноос ирж байна.',
-  done: 'Үер дууслаа. Өнгөтэй хэсэг нь усны урссан зам. Шаргал нь голын ус, цэнхэр нь борооны ус.',
-  breach: 'Улаан хүрээтэй нүдээр өмнөх удаа голын ус орж ирсэн.',
+  build: 'Ус өндөр газраас нам руу урсдаг. Сумнууд усны эх үүсвэрийг заана.',
+  elev: 'Тоо нь голын түвшнээс дээших өндрийг метрээр илэрхийлнэ. Ус өндөр тооноос бага тоо руу урсана.',
+  sim: 'Үер явагдаж байна. Шаргал өнгө голын усыг, цэнхэр өнгө борооны усыг илэрхийлнэ.',
+  done: 'Үер дууслаа. Өнгөтэй хэсэг нь усны урссан замыг харуулна. Шаргал нь голын ус, цэнхэр нь борооны ус.',
+  breach: 'Улаан хүрээтэй нүдээр өмнөх удаад голын ус нэвтэрсэн.',
 };
 function statLine() {
   if (phase === 'build') return `Гэр ${GERS.length}`;
@@ -401,11 +412,11 @@ function hud() {
   shownLeft = left;
   const bar = $('#pfill');
   bar.style.width = (f * 100) + '%';
-  bar.style.background = f > 0.5 ? 'var(--ok)' : f > 0.2 ? '#f2a51f' : 'var(--acc)';
+  bar.style.background = f > 0.5 ? 'var(--acc)' : f > 0.2 ? '#f2a51f' : 'var(--warn)';
   const used = {};
   for (const t of build) if (t) used[t] = (used[t] || 0) + 1;
   const parts = TOOLDEF.filter(t => used[t.id]).map(t => `<span>${t.name} ${used[t.id]} × ${t.cost} = <b>${used[t.id] * t.cost}</b></span>`);
-  $('#pspent').innerHTML = parts.length ? parts.join('') : '<span>Одоогоор юу ч бариагүй байна</span>';
+  $('#pspent').innerHTML = parts.length ? parts.join('') : '<span>Одоогоор байгууламж бариагүй байна</span>';
   for (const b of document.querySelectorAll('.tool')) {
     const c = COST[b.dataset.t];
     b.classList.toggle('off', phase === 'build' && c > left);
@@ -541,7 +552,7 @@ function drawGer(c, x, y, s, flooded, pulse) {
     c.lineTo(x + s * 0.94, base + s * 0.08); c.lineTo(x + s * 0.06, base + s * 0.08); c.closePath(); c.fill();
     const bx = x + s * 0.8, by = y + s * 0.2, br = s * 0.15 * (1 + 0.12 * pulse);
     c.fillStyle = '#e2552d'; c.beginPath(); c.arc(bx, by, br, 0, 7); c.fill();
-    c.fillStyle = '#fff'; c.font = `900 ${Math.round(s * 0.22)}px Nunito, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#fff'; c.font = `900 ${Math.round(s * 0.22)}px Montserrat, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText('!', bx, by + 1); c.textAlign = 'start'; c.textBaseline = 'alphabetic';
   }
 }
@@ -621,7 +632,7 @@ function drawMoved(c, x, y, s) {
   c.restore();
   c.strokeStyle = '#2e7d4f'; c.lineWidth = Math.max(2, s * 0.06); c.lineCap = 'round'; c.lineJoin = 'round';
   c.beginPath(); c.moveTo(cx - s * 0.16, cy0(y, s)); c.lineTo(cx + s * 0.18, y + s * 0.2); c.moveTo(cx + s * 0.02, y + s * 0.19); c.lineTo(cx + s * 0.18, y + s * 0.2); c.lineTo(cx + s * 0.17, y + s * 0.36); c.stroke();
-  c.fillStyle = '#2e7d4f'; c.font = `900 ${Math.round(s * 0.2)}px Nunito, sans-serif`; c.textAlign = 'center';
+  c.fillStyle = '#2e7d4f'; c.font = `900 ${Math.round(s * 0.2)}px Montserrat, sans-serif`; c.textAlign = 'center';
   c.fillText('нүүсэн', cx, y + s * 0.97); c.textAlign = 'start';
 }
 function cy0(y, s) { return y + s * 0.56; }
@@ -738,8 +749,8 @@ function draw(now) {
     }
     if (st) {
       const i = marks[0], r = Math.floor(i / COLS), c = i % COLS;
-      ctx.font = `900 ${Math.round(s * 0.28)}px Nunito, sans-serif`;
-      const label = 'Ус эндээс орсон', tw = ctx.measureText(label).width + s * 0.24;
+      ctx.font = `900 ${Math.round(s * 0.28)}px Montserrat, sans-serif`;
+      const label = 'Ус эндээс нэвтэрсэн', tw = ctx.measureText(label).width + s * 0.24;
       const lx = Math.max(2, Math.min(COLS * s - tw - 2, c * s + s / 2 - tw / 2)), ly = r * s - s * 0.46;
       ctx.fillStyle = '#ff3b1f'; ctx.beginPath(); ctx.roundRect(lx, ly, tw, s * 0.4, s * 0.12); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.fillText(label, lx + s * 0.12, ly + s * 0.29);
@@ -758,7 +769,7 @@ function draw(now) {
     ctx.stroke();
   }
   // labels
-  ctx.font = `800 ${Math.round(s * 0.36)}px Nunito, sans-serif`;
+  ctx.font = `800 ${Math.round(s * 0.36)}px Montserrat, sans-serif`;
   ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 4;
   if (!elevOn) {
     ctx.fillText('Уул', s * 0.2, s * 0.5);
@@ -768,11 +779,11 @@ function draw(now) {
   const lvNow = st ? riverAt(lv, st.t) : 0.5;
   const cm = Math.round(180 + (lvNow - 0.5) / 1.5 * 131);
   let rl = `Туул гол · ${cm} см`;
-  if (cm >= 260) rl += ' · аюултай';
+  if (cm >= 260) rl += ' · аюултай түвшин';
   ctx.fillText(rl, s * 0.2, ry + s * 0.68);
   // full ponds
   if (st) {
-    ctx.font = `800 ${Math.round(s * 0.24)}px Nunito, sans-serif`; ctx.textAlign = 'center';
+    ctx.font = `800 ${Math.round(s * 0.24)}px Montserrat, sans-serif`; ctx.textAlign = 'center';
     for (let i = 0; i < N; i++) if (build[i] === 'pond' && st.store[i] >= PCAP - 0.01) {
       const r = Math.floor(i / COLS), c = i % COLS;
       ctx.fillText('дүүрсэн', c * s + s / 2, r * s + s * 0.92);
@@ -781,7 +792,7 @@ function draw(now) {
   }
   // elevation numbers
   if (elevOn) {
-    ctx.font = `800 ${Math.max(10, Math.round(s * 0.27))}px Nunito, sans-serif`;
+    ctx.font = `800 ${Math.max(10, Math.round(s * 0.27))}px Montserrat, sans-serif`;
     ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 3;
     for (let i = 0; i < N; i++) {
       if (base.kind[i] === 'R') continue;
@@ -793,7 +804,7 @@ function draw(now) {
   // money popping off the map
   const nowMs = performance.now();
   floats = floats.filter(f => nowMs - f.t0 < 900);
-  ctx.font = `900 ${Math.round(s * 0.42)}px Nunito, sans-serif`; ctx.textAlign = 'center';
+  ctx.font = `900 ${Math.round(s * 0.42)}px Montserrat, sans-serif`; ctx.textAlign = 'center';
   for (const f of floats) {
     const k = (nowMs - f.t0) / 900;
     ctx.globalAlpha = 1 - k;
@@ -837,11 +848,11 @@ function pick(id) {
   tool = id;
   for (const b of document.querySelectorAll('.tool')) b.setAttribute('aria-pressed', b.dataset.t === id);
   const t = TOOLDEF.find(t => t.id === id), box = $('#info');
-  box.innerHTML = `<div class="ih"><canvas width="80" height="80"></canvas><h3>${t.name}</h3>${t.cost ? `<span class="cost">${t.cost} төсөв</span>` : ''}</div>
-    <p><b>Үүрэг.</b> ${t.game}</p><p><b>Хаана барих вэ.</b> ${t.where}</p>${t.real ? `<p class="real"><b>Бодит амьдралд.</b> ${t.real}</p>` : ''}`;
+  box.innerHTML = `<div class="ih"><canvas width="80" height="80"></canvas><h3>${t.name}</h3>${t.cost ? `<span class="cost">${t.cost} нэгж</span>` : ''}</div>
+    <p><b>Үүрэг.</b> ${t.game}</p><p><b>Байршил.</b> ${t.where}</p>${t.real ? `<p class="real"><b>Бодит жишээ.</b> ${t.real}</p>` : ''}`;
   const ic = box.querySelector('canvas').getContext('2d'); ic.scale(2, 2); drawIcon(ic, id, 40);
   box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
-  if (phase === 'build' && COST[id] > budget() - spent()) toast(`Төсөв хүрэлцэхгүй. ${NAME[id]} ${COST[id]} төсөв шаарддаг`);
+  if (phase === 'build' && COST[id] > budget() - spent()) toast(`Төсөв хүрэлцэхгүй байна. ${NAME[id]} ${COST[id]} нэгж шаардана.`);
 }
 
 /* ---------- painting ---------- */
@@ -861,11 +872,11 @@ function apply(i) {
   if (build[i] === tool) return;
   if (!canPlace(i, tool)) {
     const k = base.kind[i];
-    toast(tool === 'move' ? 'Нүүлгэхийн тулд гэр дээр дар' : k === 'G' ? 'Гэрийн дээр барих боломжгүй. Нүүлгэх бол «Нүүлгэх»-ийг сонго' : k === 'R' ? 'Голын дотор барих боломжгүй' : 'Ууланд далан, усан сан барих боломжгүй');
+    toast(tool === 'move' ? 'Нүүлгэхийн тулд гэр дээр дарна уу.' : k === 'G' ? 'Гэр дээр байгууламж барих боломжгүй. Нүүлгэх бол «Нүүлгэх»-ийг сонгоно уу.' : k === 'R' ? 'Голын дотор байгууламж барих боломжгүй.' : 'Ууланд далан, усан сан барих боломжгүй.');
     return;
   }
   const refund = build[i] ? COST[build[i]] : 0, left = budget() - spent();
-  if (COST[tool] - refund > left) { toast(`Төсөв хүрэлцэхгүй. Үлдсэн ${left}, ${NAME[tool]} ${COST[tool]}`); return; }
+  if (COST[tool] - refund > left) { toast(`Төсөв хүрэлцэхгүй байна. Үлдэгдэл ${left}, ${NAME[tool]} ${COST[tool]} нэгж.`); return; }
   build[i] = tool; strokeChanged = true;
   floatText(i, '−' + COST[tool], '#ffd27a');
   changed();
@@ -886,14 +897,14 @@ const stop = () => {
   if (mode && strokeChanged) {
     undo.push(snap); if (undo.length > 60) undo.shift();
     if (mode === 'add' && isChan(tool) && build.some((b, k) => isChan(b) && !info.connected[k]))
-      setTimeout(() => toast(`${NAME[tool]} гол эсвэл усан санд хүрэхгүй бол усаа зайлуулж чадахгүй`), 950);
+      setTimeout(() => toast(`${NAME[tool]} гол эсвэл усан санд холбогдоогүй тул ус зайлуулахгүй.`), 950);
   }
   mode = null; lastCell = -1;
 };
 cv.addEventListener('pointerup', stop); cv.addEventListener('pointercancel', stop);
 
 $('#clr').addEventListener('click', () => {
-  if (!undo.length) { toast('Буцаах зүйл алга'); return; }
+  if (!undo.length) { toast('Буцаах үйлдэл алга байна.'); return; }
   build = undo.pop(); changed();
 });
 $('#elev').addEventListener('click', () => {
@@ -922,10 +933,11 @@ function close() { ov.classList.remove('on'); }
 const esc = v => String(v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
 function showIntro() {
-  open(`<canvas class="ban" id="ban"></canvas><p class="kicker">1 KM · Чиг баримжаа олгох өдөр</p>
+  open(`<div class="ihead"><img src="${$('.brand img').src}" alt="1 KM"><span>Шинэ гишүүдийн чиг баримжаа олгох өдөр</span></div>
+  <canvas class="ban" id="ban"></canvas>
   <h2>Үерт тэсэх хороо</h2>
-  <p>Хан-Уулын гэр хорооллын нэг талд уул, нөгөө талд Туул гол бий. Бороо орохоор уулын ус хуурай сайраар урсаж ирдэг. Сайранд болон нам дор эрэгт барьсан гэрүүд хамгийн эрсдэлтэй. 2023 оны 7-р сарын үерийн үеэр Улаанбаатарт 20 мянга орчим хүн нүүлгэн шилжүүлэгдсэн.</p>
-  <ol><li>Багаж дээр дарахад түүний үүрэг, бодит амьдрал дээрх жишээ гарч ирнэ. Дээд талын төсвөө харж байгаад бар.</li><li>Үерийг эхлүүлээд ус хаашаа урсахыг хар.</li><li>Аврагдсан гэр бүр 30 оноо. Үлдсэн төсөв нэмэлт оноо болно.</li></ol>
+  <p>Хан-Уул дүүргийн гэр хороолол нэг талдаа уул, нөгөө талдаа Туул голтой. Аадар бороо орох үед уулын ус хуурай сайраар урсан ирдэг тул сайр болон голын нам дор эрэгт байрлах айл өрхүүд хамгийн их эрсдэлтэй байдаг. 2023 оны 7-р сарын үерийн үеэр Улаанбаатар хотод 20 мянга орчим хүн нүүлгэн шилжүүлэгдсэн.</p>
+  <ol><li>Багаж тус бүрийг сонгоход түүний үүрэг болон бодит жишээ гарч ирнэ.</li><li>Төсөвтөө багтаан хамгаалалтын байгууламж барина уу.</li><li>«Үерийг эхлүүлэх» товчийг дарж, үр дүнг ажиглана уу.</li><li>Аврагдсан гэр бүр 30 оноо авна. Үлдсэн төсөв нэмэлт оноо болно.</li></ol>
   <label for="team">Багийн нэр</label><input id="team" autocomplete="off" maxlength="30" placeholder="Жишээ нь Data баг">
   <div class="btns"><button class="b1" id="start">Эхлэх</button></div>`);
   const bc = $('#ban'), bw = bc.clientWidth, bh = 128, bx = bc.getContext('2d');
@@ -939,8 +951,8 @@ function showIntro() {
   $('#start').addEventListener('click', () => { team = $('#team').value.trim() || 'Нэргүй баг'; close(); startLevel(0); });
 }
 function showBrief() {
-  open(`<p class="kicker">Шат ${L + 1}/3</p><h2>${LEVELS[L].name}</h2><p>${BRIEF[L]}</p><p><b>Төсөв ${budget()}</b></p>
-  <div class="btns"><button class="b1" id="ok">Барьж эхлэх</button></div>`);
+  open(`<p class="kicker">Шат ${L + 1}/3</p><h2>${LEVELS[L].name}</h2><p>${BRIEF[L]}</p><p><b>Төсөв ${budget()} нэгж</b></p>
+  <div class="btns"><button class="b1" id="ok">Эхлэх</button></div>`);
   $('#ok').addEventListener('click', close);
 }
 function diagnose() {
@@ -949,15 +961,15 @@ function diagnose() {
   const rainFlooded = fl.some(i => sim.maxRF[i] <= 0.5);
   const bankLevee = build.some((b, i) => b === 'levee' && Math.floor(i / COLS) === BANK_ROW);
   const lowFlooded = fl.some(i => base.g[i] < 2);
-  if (breaches.length) out.push(`Голын ус ${breaches.length} нүдээр орж ирсэн. Улаан сумтай газрыг далангаар хаа.`);
+  if (breaches.length) out.push(`Голын ус ${breaches.length} нүдээр нэвтэрсэн. Улаан сумаар тэмдэглэсэн хэсгийг далангаар хаана уу.`);
   if (lv.river > 1 && !breaches.length && bankLevee && rainFlooded)
-    out.push('Голын ус даланг давж ороогүй. Гэрүүдийг борооны ус усанд автуулсан. Далан борооны усыг гол руу урсгахгүй хорьдог тул далангийн дотор талд усан сан бариарай.');
+    out.push('Голын ус даланг давж нэвтрээгүй. Айл өрхүүдийг борооны ус усанд автуулсан. Далан борооны усыг гол руу урсгахгүй тогтоодог тул далангийн дотор талд усан сан барина уу.');
   else if (lv.river <= 1 && bankLevee && lowFlooded)
-    out.push('Энэ удаа гол үерлээгүй. Эргийн далан борооны усыг гол руу урсахыг хааж, гэрүүдийн дунд хорьсон.');
+    out.push('Энэ удаад гол үерлээгүй. Эргийн далан борооны усыг гол руу урсахаас хааж, айл өрхүүдийн дунд тогтоосон.');
   if (build.some((b, i) => b === 'pond' && sim.store[i] >= PCAP - 0.01)) out.push('Усан сан дүүрч, ус дээгүүр нь халисан.');
-  if (build.some((b, i) => b === 'check' && sim.store[i] >= CHECK_CAP - 0.01)) out.push('Сайрын хаалт дүүрч, ус дээгүүр нь урссан. Хэд хэдийг дараалуулбал илүү үр дүнтэй.');
-  if (build.some((b, i) => isChan(b) && !info.connected[i])) out.push('Зарим шуудуу, суваг гол эсвэл усан санд хүрээгүй тул усаа зайлуулж чадаагүй.');
-  if (!out.length && rainFlooded) out.push('Уулнаас ирсэн ус сайраар доош урсаж гэрүүдэд хүрсэн.');
+  if (build.some((b, i) => b === 'check' && sim.store[i] >= CHECK_CAP - 0.01)) out.push('Сайрын хаалт дүүрч, ус дээгүүр нь урссан. Хэд хэдийг дараалуулан барьвал илүү үр дүнтэй.');
+  if (build.some((b, i) => isChan(b) && !info.connected[i])) out.push('Зарим шуудуу, суваг гол эсвэл усан санд холбогдоогүй тул ус зайлуулж чадаагүй.');
+  if (!out.length && rainFlooded) out.push('Уулнаас ирсэн ус сайраар доош урсаж айл өрхүүдэд хүрсэн.');
   return out;
 }
 function showResult() {
@@ -969,9 +981,9 @@ function showResult() {
   <h2>${saved} / ${total} гэр аврагдлаа</h2>
   <div class="stars" aria-label="${st} од">${stars}</div>
   <div class="rows"><div><span>Аврагдсан гэр ${saved} × 30</span><span>${saved * 30}</span></div><div><span>Үлдсэн төсөв</span><span>+${left}</span></div><div><span>Энэ шатны оноо</span><span>${score}</span></div></div>
-  ${saved < total ? `<div class="why"><b>Юу болсон бэ?</b><ul>${diagnose().map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
-  <p class="lesson">${LESSON[L]}</p>
-  <div class="btns"><button class="b1" id="nx">${last ? 'Эцсийн дүнг харах' : 'Дараагийн шат'}</button><button class="b2" id="rt">Засаад дахин оролдох</button><button class="b2" id="see">Газрын зургийг харах</button></div>`);
+  ${saved < total ? `<div class="why"><b>Шалтгаан</b><ul>${diagnose().map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+  <p class="lesson"><b>Сургамж.</b> ${LESSON[L]}</p>
+  <div class="btns"><button class="b1" id="nx">${last ? 'Эцсийн дүнг харах' : 'Дараагийн шат'}</button><button class="b2" id="rt">Засварлаад дахин оролдох</button><button class="b2" id="see">Газрын зургийг харах</button></div>`);
   $('#see').addEventListener('click', close);
   $('#nx').addEventListener('click', () => { scores[L] = score; close(); if (last) showFinal(); else startLevel(L + 1); });
   $('#rt').addEventListener('click', () => { close(); phase = 'build'; sim = null; hud(); });
@@ -979,7 +991,7 @@ function showResult() {
 function showFinal() {
   const total = scores.reduce((a, b) => a + (b || 0), 0);
   open(`<p class="kicker">Эцсийн дүн</p><h2 id="tn"></h2>
-  <div class="big">${total}</div><p>оноо. Энэ дэлгэцээ хөтлөгчид үзүүлээрэй.</p>
+  <div class="big">${total}</div><p>оноо. Энэхүү дэлгэцийг хөтлөгчид үзүүлнэ үү.</p>
   <div class="rows">${LEVELS.map((l, k) => `<div><span>Шат ${k + 1} · ${l.name}</span><span>${scores[k] ?? 0}</span></div>`).join('')}<div><span>Нийт</span><span>${total}</span></div></div>
   <div class="btns"><button class="b2" id="again">Дахин тоглох</button></div>`);
   $('#tn').textContent = team;
